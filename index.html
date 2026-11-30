@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerario Guatemala - 13 Días | Guía Interactiva</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        guate: {
+                            teal: '#0D9488',
+                            coral: '#E11D48',
+                            blue: '#0284C7',
+                            purple: '#7C3AED',
+                            gold: '#D97706',
+                            navy: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados para desplazamiento suave y detalles visuales */
+        html {
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #0369a1 50%, #0d9488 100%);
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- Barra de Navegación Superior Fija -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">🇬🇹</span>
+                    <div>
+                        <span class="font-bold text-slate-900 text-lg tracking-tight block leading-none">Guatemala</span>
+                        <span class="text-xs font-medium text-teal-600">02 Dic – 14 Dic · 13 Días</span>
+                    </div>
+                </div>
+
+                <!-- Progreso General del Viaje -->
+                <div class="hidden md:flex items-center space-x-4 flex-1 max-w-md mx-8">
+                    <div class="w-full">
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+                            <span>Progreso del viaje</span>
+                            <span id="progress-text">0 / 13 días completados (0%)</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="progress-bar" class="bg-gradient-to-r from-teal-500 to-sky-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción Rápida -->
+                <div class="flex items-center space-x-2">
+                    <button onclick="openChecklistModal()" class="inline-flex items-center px-3 py-2 rounded-xl text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                        <i class="fa-solid fa-suitcase-rolling mr-2"></i>
+                        <span class="hidden sm:inline">Equipaje & Tips</span>
+                    </button>
+                    <button onclick="resetProgress()" title="Reiniciar progreso" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Barra de progreso móvil -->
+        <div class="md:hidden bg-slate-100 px-4 py-1.5 border-t border-slate-200">
+            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Avance del itinerario</span>
+                <span id="progress-text-mobile">0/13 (0%)</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-1.5">
+                <div id="progress-bar-mobile" class="bg-teal-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-gradient text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-compass"></i> Guía de Ruta Planificada
+                    </div>
+                    <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                        Itinerario Guatemala <span class="text-amber-300">13 Días</span>
+                    </h1>
+                    <p class="text-sky-100 text-base sm:text-lg font-light mb-4">
+                        "Un país, mil paisajes, una sola aventura." Explora día a día cada destino, marca tus etapas completadas, consulta recomendaciones logísticas y guarda tus notas personales.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium">
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-leaf text-emerald-300 mr-1.5"></i>Naturaleza</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-mountain text-rose-300 mr-1.5"></i>Aventura</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-masks-theater text-amber-300 mr-1.5"></i>Cultura</span>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-landmark text-purple-300 mr-1.5"></i>Tradición</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta Resumen / Próximo Día Pendiente -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 lg:w-96 shadow-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Siguiente Etapa en Ruta</span>
+                        <span id="next-day-date" class="text-xs bg-white/20 px-2.5 py-0.5 rounded-full font-semibold">MIÉ 02 DIC</span>
+                    </div>
+                    <h3 id="next-day-title" class="text-lg font-bold text-white mb-1">Día 01: Llegada y traslado a Lanquín</h3>
+                    <p id="next-day-desc" class="text-xs text-sky-100 line-clamp-2 mb-4">Llegada a Ciudad de Guatemala a mediodía y traslado directo por carretera a Lanquín.</p>
+                    <button id="next-day-btn" onclick="openNextDayDetail()" class="w-full py-2.5 px-4 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Ver plan del día</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filtros por Fase y Buscador -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Botones de Filtro por Fase -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="phase-filters">
+                <button onclick="filterPhase('all')" data-phase="all" class="phase-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white whitespace-nowrap transition cursor-pointer">
+                    Todas las Fases (13)
+                </button>
+                <button onclick="filterPhase(1)" data-phase="1" class="phase-btn px-4 py-2 rounded-xl text-sm font-semibold bg-teal-50 text-teal-700 hover:bg-teal-100 whitespace-nowrap transition cursor-pointer">
+                    <i class="fa-solid fa-leaf mr-1.5"></i>Fase 1: Selva
+                </button>
+                <button onclick="filterPhase(2)" data-phase="2" class="phase-btn px-4 py-2 rounded-xl text-sm font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 whitespace-nowrap transition cursor-pointer">
+                    <i class="fa-solid fa-mountain mr-1.5"></i>Fase 2: Montaña
+                </button>
+                <button onclick="filterPhase(3)" data-phase="3" class="phase-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 whitespace-nowrap transition cursor-pointer">
+                    <i class="fa-solid fa-water mr-1.5"></i>Fase 3: Lago Atitlán
+                </button>
+                <button onclick="filterPhase(4)" data-phase="4" class="phase-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 whitespace-nowrap transition cursor-pointer">
+                    <i class="fa-solid fa-archway mr-1.5"></i>Fase 4: Colonial
+                </button>
+            </div>
+
+            <!-- Buscador Rápido -->
+            <div class="relative w-full md:w-64">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Buscar lugar o actividad..." class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-teal-500 rounded-xl text-sm outline-none transition">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenedor Principal del Itinerario -->
+    <main id="itinerary-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
+        <!-- Se renderiza dinámicamente mediante JavaScript -->
+    </main>
+
+    <!-- Footer Turismo Responsable -->
+    <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-serif italic text-xl text-white mb-1">"Guatemala, un viaje que se vive con el alma"</p>
+                    <p class="text-xs text-slate-400">Planificador interactivo de ruta · Guarda automáticamente tu progreso en este dispositivo.</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-3.5 py-2 rounded-xl bg-amber-900/40 border border-amber-700/50 text-amber-200 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-seedling mr-1.5"></i>Turismo Responsable
+                    </span>
+                    <span class="px-3.5 py-2 rounded-xl bg-teal-900/40 border border-teal-700/50 text-teal-200 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-hand-holding-heart mr-1.5"></i>Apoya lo Local
+                    </span>
+                    <span class="px-3.5 py-2 rounded-xl bg-sky-900/40 border border-sky-700/50 text-sky-200 text-xs font-bold tracking-wide uppercase">
+                        <i class="fa-solid fa-camera mr-1.5"></i>Lleva Solo Recuerdos
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detalle del Día -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+            <!-- Cabecera Modal -->
+            <div id="modal-header-bg" class="p-6 text-white relative">
+                <button onclick="closeDayModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-90 mb-1">
+                    <span id="modal-phase-badge">Fase 1</span>
+                    <span>•</span>
+                    <span id="modal-date">MIÉ 02 DIC</span>
+                </div>
+                <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold pr-8">Día 01: Destino</h2>
+                <div class="mt-3 inline-flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full text-xs font-medium">
+                    <i class="fa-solid fa-location-dot text-amber-300"></i>
+                    <span id="modal-location">Ubicación</span>
+                </div>
+            </div>
+
+            <!-- Cuerpo Modal -->
+            <div class="p-6 space-y-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Resumen de la Jornada</h4>
+                    <p id="modal-desc" class="text-slate-700 text-base leading-relaxed"></p>
+                </div>
+
+                <!-- Cronograma / Hitos del día -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Planificación Sugerida</h4>
+                    <div id="modal-schedule" class="space-y-3">
+                        <!-- Items dinámicos -->
+                    </div>
+                </div>
+
+                <!-- Consejos Prácticos -->
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                    <h4 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i> Recomendaciones Clave para este día
+                    </h4>
+                    <ul id="modal-tips" class="text-xs sm:text-sm text-amber-800 space-y-1.5 list-disc list-inside">
+                        <!-- Tips dinámicos -->
+                    </ul>
+                </div>
+
+                <!-- Notas Personales del Viajero -->
+                <div>
+                    <label for="modal-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <i class="fa-solid fa-pen-to-square mr-1 text-teal-600"></i> Mis Notas / Reservas / Horarios
+                    </label>
+                    <textarea id="modal-notes" rows="3" placeholder="Escribe aquí números de reserva, nombre del hotel, punto de encuentro o recordatorios..." class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-700 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition"></textarea>
+                    <div class="flex justify-end mt-1.5">
+                        <span id="note-saved-indicator" class="text-xs text-teal-600 font-medium opacity-0 transition-opacity">✓ Nota guardada automáticamente</span>
+                    </div>
+                </div>
+
+                <!-- Footer Acciones Modal -->
+                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                        <i class="fa-solid fa-map-location-dot text-sky-600"></i> Ver en Google Maps
+                    </a>
+                    <button id="modal-complete-btn" onclick="toggleCurrentModalDayComplete()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm cursor-pointer">
+                        <!-- Texto dinámico -->
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Checklist Equipaje & Consejos Generales -->
+    <div id="checklist-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-backpack"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">Checklist & Logística Guatemala</h3>
+                        <p class="text-xs text-slate-500">Prepárate para selva, volcán de 3,976m, lago y ciudad colonial</p>
+                    </div>
+                </div>
+                <button onclick="closeChecklistModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                    <div>
+                        <span class="font-bold text-slate-700 block"><i class="fa-solid fa-coins text-amber-500 mr-1"></i> Moneda:</span>
+                        <span class="text-slate-600">Quetzal (GTQ). Lleva efectivo para lanchas en Atitlán, entradas y mercados.</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-700 block"><i class="fa-solid fa-temperature-half text-rose-500 mr-1"></i> Clima Diciembre:</span>
+                        <span class="text-slate-600">Época seca. Cálido en Semuc, templado en Antigua/Atitlán y frío bajo cero en Acatenango.</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Lista de Equipaje Esencial (Marca lo listo)</h4>
+                    <div id="packing-list-container" class="space-y-2">
+                        <!-- Items de equipaje dinámicos -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex justify-end">
+                <button onclick="closeChecklistModal()" class="px-5 py-2 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition cursor-pointer">
+                    Listo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de Notificación -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-teal-400"></i>
+        <span id="toast-msg">Actualizado</span>
+    </div>
+
+    <script>
+        // Datos estructurados exactamente a partir del itinerario de 13 días
+        const phasesData = [
+            {
+                id: 1,
+                title: "Fase 1: Selva y Aventura",
+                subtitle: "Días 1 a 3 | 02 - 04 Dic",
+                icon: "fa-leaf",
+                themeColor: "teal",
+                headerBg: "bg-gradient-to-r from-teal-600 to-emerald-600",
+                badgeBg: "bg-teal-100 text-teal-800",
+                borderCol: "border-teal-200"
+            },
+            {
+                id: 2,
+                title: "Fase 2: Reto de Montaña",
+                subtitle: "Días 4 y 5 | 05 - 06 Dic",
+                icon: "fa-mountain",
+                themeColor: "rose",
+                headerBg: "bg-gradient-to-r from-rose-600 to-pink-600",
+                badgeBg: "bg-rose-100 text-rose-800",
+                borderCol: "border-rose-200"
+            },
+            {
+                id: 3,
+                title: "Fase 3: Magia del Lago Atitlán",
+                subtitle: "Días 6 a 9 | 07 - 10 Dic",
+                icon: "fa-water",
+                themeColor: "sky",
+                headerBg: "bg-gradient-to-r from-sky-600 to-indigo-600",
+                badgeBg: "bg-sky-100 text-sky-800",
+                borderCol: "border-sky-200"
+            },
+            {
+                id: 4,
+                title: "Fase 4: Encanto Colonial y Regreso",
+                subtitle: "Días 10 a 13 | 11 - 14 Dic",
+                icon: "fa-archway",
+                themeColor: "amber",
+                headerBg: "bg-gradient-to-r from-amber-600 to-orange-600",
+                badgeBg: "bg-amber-100 text-amber-800",
+                borderCol: "border-amber-200"
+            }
+        ];
+
+        const itineraryDays = [
+            {
+                day: 1,
+                date: "MIÉ 02 DIC",
+                phase: 1,
+                title: "Llegada y traslado a Lanquín",
+                location: "Ciudad de Guatemala → Lanquín, Alta Verapaz",
+                description: "Llegada a Ciudad de Guatemala a mediodía y traslado directo por carretera hacia Lanquín.",
+                icons: ["fa-plane-arrival", "fa-van-shuttle", "fa-location-dot"],
+                schedule: [
+                    { time: "Mediodía", activity: "Aterrizaje en Aeropuerto Internacional La Aurora (GUA), migración y cambio de divisas." },
+                    { time: "Tarde", activity: "Salida en shuttle turístico o transporte privado rumbo a las Verapaces." },
+                    { time: "Noche", activity: "Llegada a Lanquín, check-in en eco-lodge y descanso para la aventura." }
+                ],
+                tips: [
+                    "El trayecto por carretera dura entre 7 y 8 horas; lleva snacks, agua y ropa cómoda.",
+                    "Ten efectivo en Quetzales, ya que en Lanquín hay pocos cajeros automáticos y suelen quedarse sin efectivo."
+                ],
+                mapQuery: "Lanquin, Alta Verapaz, Guatemala"
+            },
+            {
+                day: 2,
+                date: "JUE 03 DIC",
+                phase: 1,
+                title: "Semuc Champey y Cuevas de K'anba",
+                location: "Parque Nacional Semuc Champey, Lanquín",
+                description: "Día completo en Semuc Champey (mirador, pozas turquesas, cuevas con antorchas y tubing).",
+                icons: ["fa-camera", "fa-water", "fa-fire"],
+                schedule: [
+                    { time: "08:30 AM", activity: "Traslado en pick-up 4x4 desde Lanquín hasta la entrada del parque." },
+                    { time: "09:30 AM", activity: "Recorrido guiado por las Cuevas de K'anba iluminados con velas y descenso en tubing por el río Cahabón." },
+                    { time: "12:30 PM", activity: "Almuerzo local cerca de la entrada del parque." },
+                    { time: "02:00 PM", activity: "Subida al Mirador El mirador (vista panorámica) y baño relajante en las pozas escalonadas color turquesa." }
+                ],
+                tips: [
+                    "Usa zapatos acuáticos o sandalias con buen agarre (el suelo de piedra caliza y las cuevas son resbaladizos).",
+                    "Lleva bolsa seca (dry bag) para proteger tu teléfono y cámara."
+                ],
+                mapQuery: "Semuc Champey, Guatemala"
+            },
+            {
+                day: 3,
+                date: "VIE 04 DIC",
+                phase: 1,
+                title: "Ruta hacia Antigua Guatemala",
+                location: "Lanquín → Antigua Guatemala",
+                description: "Traslado por carretera desde Lanquín hacia Antigua Guatemala y tarde de descanso.",
+                icons: ["fa-van-shuttle", "fa-bed", "fa-mug-hot"],
+                schedule: [
+                    { time: "08:00 AM", activity: "Salida temprana desde Lanquín cruzando paisajes montañosos hacia el altiplano central." },
+                    { time: "04:30 PM", activity: "Llegada a Antigua Guatemala y registro en el alojamiento." },
+                    { time: "07:00 PM", activity: "Caminata ligera por el Parque Central, cena tranquila y preparación de mochila para el volcán." }
+                ],
+                tips: [
+                    "Deja el equipaje grande guardado en tu hotel de Antigua; para el volcán mañana solo llevarás una mochila de ataque.",
+                    "Hidrátate muy bien durante todo el día para ayudar a la aclimatación."
+                ],
+                mapQuery: "Antigua Guatemala"
+            },
+            {
+                day: 4,
+                date: "SÁB 05 DIC",
+                phase: 2,
+                title: "Ascenso al Volcán Acatenango",
+                location: "La Soledad → Campamento Base Acatenango",
+                description: "Ascenso al Volcán Acatenango y noche en el campamento base observando el Volcán de Fuego.",
+                icons: ["fa-person-hiking", "fa-campground", "fa-volcano"],
+                schedule: [
+                    { time: "07:30 AM", activity: "Revisión de equipo térmico con la agencia en Antigua y traslado al inicio del sendero en La Soledad." },
+                    { time: "09:30 AM", activity: "Inicio de caminata de ascenso (4 a 5 horas aprox.) atravesando distintos microclimas." },
+                    { time: "03:00 PM", activity: "Llegada al campamento base (~3,600 msnm) frente al imponente Volcán de Fuego." },
+                    { time: "Noche", activity: "Cena caliente, fogata y espectáculo nocturno de erupciones incandescentes del Volcán de Fuego." }
+                ],
+                tips: [
+                    "En diciembre la temperatura nocturna baja de 0°C: lleva sistema de capas, gorro, guantes y cortavientos.",
+                    "Camina a paso lento y constante; considera alquilar bastones de trekking."
+                ],
+                mapQuery: "Volcan Acatenango, Guatemala"
+            },
+            {
+                day: 5,
+                date: "DOM 06 DIC",
+                phase: 2,
+                title: "Cumbre al amanecer y traslado a Atitlán",
+                location: "Cumbre Acatenango → Antigua → Lago Atitlán",
+                description: "Cumbre al amanecer, descenso a Antigua y traslado por la tarde al Lago Atitlán.",
+                icons: ["fa-sun", "fa-van-shuttle", "fa-water"],
+                schedule: [
+                    { time: "04:00 AM", activity: "Ataque final a la cumbre (3,976 msnm) para ver el amanecer sobre el mar de nubes y la cadena volcánica." },
+                    { time: "07:30 AM", activity: "Desayuno en campamento y descenso hacia La Soledad." },
+                    { time: "12:00 PM", activity: "Regreso a Antigua Guatemala, ducha y almuerzo recuperador." },
+                    { time: "04:00 PM", activity: "Traslado terrestre hacia Panajachel / Lago Atitlán." }
+                ],
+                tips: [
+                    "Ten a mano una linterna frontal para el tramo de madrugada hacia la cumbre.",
+                    "Coordina previamente el horario del último bote público (lancha) en Atitlán si te hospedas fuera de Panajachel."
+                ],
+                mapQuery: "Lago de Atitlan, Guatemala"
+            },
+            {
+                day: 6,
+                date: "LUN 07 DIC",
+                phase: 3,
+                title: "San Juan y San Marcos La Laguna",
+                location: "San Juan La Laguna y San Marcos La Laguna",
+                description: "Visita a San Juan La Laguna (arte y tejidos) y San Marcos La Laguna.",
+                icons: ["fa-camera", "fa-palette", "fa-spa"],
+                schedule: [
+                    { time: "09:00 AM", activity: "Lancha hacia San Juan La Laguna. Recorrido por cooperativas de mujeres tejedoras (tintes naturales) y calle de los murales." },
+                    { time: "12:30 PM", activity: "Almuerzo típico y degustación de café o cacao artesanal en San Juan." },
+                    { time: "02:30 PM", activity: "Lancha a San Marcos La Laguna: caminata por sus senderos bohemios y visita a la Reserva Natural Cerro Tzankujil." }
+                ],
+                tips: [
+                    "En la Reserva Cerro Tzankujil puedes nadar en aguas cristalinas o saltar desde su famoso trampolín de madera.",
+                    "Pide permiso antes de fotografiar directamente a los pobladores locales."
+                ],
+                mapQuery: "San Juan La Laguna, Guatemala"
+            },
+            {
+                day: 7,
+                date: "MAR 08 DIC",
+                phase: 3,
+                title: "Santiago Atitlán y San Pedro La Laguna",
+                location: "Santiago Atitlán y San Pedro La Laguna",
+                description: "Visita a Santiago Atitlán (cultura y Maximón) y San Pedro La Laguna.",
+                icons: ["fa-ferry", "fa-place-of-worship", "fa-camera"],
+                schedule: [
+                    { time: "09:00 AM", activity: "Navegación hacia Santiago Atitlán, hogar de la cultura Tz'utujil." },
+                    { time: "10:00 AM", activity: "Tour en tuk-tuk para conocer la iglesia colonial, el mercado local y la cofradía de Maximón." },
+                    { time: "01:30 PM", activity: "Traslado en lancha a San Pedro La Laguna, almuerzo frente al lago y paseo por sus cafés y miradores." }
+                ],
+                tips: [
+                    "Si visitas la casa de Maximón, se acostumbra dar una pequeña colaboración voluntaria o llevar una ofrenda.",
+                    "Las aguas del lago suelen picarse un poco después de las 2:00 PM por el viento Xocomil; planifica traslados largos en la mañana."
+                ],
+                mapQuery: "Santiago Atitlan, Guatemala"
+            },
+            {
+                day: 8,
+                date: "MIÉ 09 DIC",
+                phase: 3,
+                title: "Panajachel y Santa Catarina Palopó",
+                location: "Panajachel y Santa Catarina Palopó",
+                description: "Recorrido por Panajachel y el pintoresco pueblo de Santa Catarina Palopó.",
+                icons: ["fa-camera", "fa-paintbrush", "fa-shop"],
+                schedule: [
+                    { time: "09:30 AM", activity: "Recorrido por la Calle Santander en Panajachel y vistas panorámicas desde el muelle público." },
+                    { time: "12:00 PM", activity: "Traslado corto en pick-up o tuk-tuk hacia Santa Catarina Palopó." },
+                    { time: "01:30 PM", activity: "Paseo por las casas pintadas con diseños geométricos inspirados en los huipiles tradicionales y visita al centro cultural." }
+                ],
+                tips: [
+                    "Santa Catarina Palopó ofrece uno de los mejores ángulos fotográficos de los tres volcanes del lago al atardecer.",
+                    "Alistarse temprano para dormir bien, ya que mañana toca madrugar."
+                ],
+                mapQuery: "Santa Catarina Palopo, Guatemala"
+            },
+            {
+                day: 9,
+                date: "JUE 10 DIC",
+                phase: 3,
+                title: "Amanecer en Nariz del Indio y retorno",
+                location: "Mirador Rostro Maya → Lago Atitlán → Antigua",
+                description: "Caminata al amanecer en la Nariz del Indio, kayak/paddleboard y retorno a Antigua.",
+                icons: ["fa-person-hiking", "fa-water", "fa-van-shuttle"],
+                schedule: [
+                    { time: "04:30 AM", activity: "Salida hacia Santa Clara La Laguna y caminata corta (30-40 min) hacia el Mirador Nariz del Indio (Rostro Maya)." },
+                    { time: "06:00 AM", activity: "Contemplación del amanecer espectacular sobre toda la cuenca del Lago Atitlán." },
+                    { time: "09:30 AM", activity: "Sesión de kayak o paddleboard en las aguas tranquilas de la mañana." },
+                    { time: "04:00 PM", activity: "Shuttle de regreso hacia Antigua Guatemala." }
+                ],
+                tips: [
+                    "Lleva abrigo ligero para la madrugada en el mirador y traje de baño para el kayak.",
+                    "Reserva el transporte de vuelta a Antigua con antelación."
+                ],
+                mapQuery: "Mirador Rostro Maya, Santa Clara La Laguna, Guatemala"
+            },
+            {
+                day: 10,
+                date: "VIE 11 DIC",
+                phase: 4,
+                title: "Recorrido histórico por Antigua",
+                location: "Centro Histórico de Antigua Guatemala",
+                description: "Recorrido histórico por el centro de Antigua (Arco de Santa Catalina, iglesias y ruinas).",
+                icons: ["fa-camera", "fa-archway", "fa-church"],
+                schedule: [
+                    { time: "09:00 AM", activity: "Foto icónica en el Arco de Santa Catalina con el Volcán de Agua de fondo." },
+                    { time: "10:30 AM", activity: "Visita al Convento de Santa Clara, Iglesia La Merced y ruinas de la Catedral de San José." },
+                    { time: "01:30 PM", activity: "Almuerzo en patio colonial y tarde libre para recorrer galerías y museos del jade." }
+                ],
+                tips: [
+                    "Usa calzado plano y cómodo: todas las calles de Antigua son empedradas.",
+                    "Madruga antes de las 8:00 AM si deseas fotos en el Arco sin multitudes."
+                ],
+                mapQuery: "Arco de Santa Catalina, Antigua Guatemala"
+            },
+            {
+                day: 11,
+                date: "SÁB 12 DIC",
+                phase: 4,
+                title: "Cerro de la Cruz y Tour Cafetalero",
+                location: "Cerro de la Cruz y Finca de Café, Antigua",
+                description: "Vistas en el Cerro de la Cruz y tour de finca cafetalera.",
+                icons: ["fa-camera", "fa-mug-saucer", "fa-seedling"],
+                schedule: [
+                    { time: "09:00 AM", activity: "Subida al mirador Cerro de la Cruz para obtener la mejor vista aérea de la traza colonial de Antigua." },
+                    { time: "11:30 AM", activity: "Tour del café en finca local (Finca Filadelfia o De La Gente): proceso del grano a la taza y cata de café de altura." },
+                    { time: "04:00 PM", activity: "Tarde libre en terrazas con vista a los volcanes." }
+                ],
+                tips: [
+                    "El café de Antigua tiene denominación de origen; es el mejor recuerdo gastronómico para llevar a casa.",
+                    "Usa el sendero peatonal oficial habilitado para subir al Cerro de la Cruz."
+                ],
+                mapQuery: "Cerro de la Cruz, Antigua Guatemala"
+            },
+            {
+                day: 12,
+                date: "DOM 13 DIC",
+                phase: 4,
+                title: "Compras de artesanías y cena de despedida",
+                location: "Mercado de Artesanías, Antigua Guatemala",
+                description: "Día de relax, compras de artesanías y cena de despedida.",
+                icons: ["fa-bag-shopping", "fa-utensils", "fa-heart"],
+                schedule: [
+                    { time: "10:00 AM", activity: "Mañana relajada de café, lectura o spa." },
+                    { time: "12:00 PM", activity: "Visita al Mercado de Artesanías El Carmen y Nim Po't para adquirir textiles, cerámica y recuerdos." },
+                    { time: "07:30 PM", activity: "Cena especial de despedida celebrando los 13 días de aventura en Guatemala." }
+                ],
+                tips: [
+                    "Deja tu maleta lista antes de dormir, ya que el traslado al aeropuerto es de madrugada.",
+                    "Verifica el peso de tu equipaje si compraste artesanías o bolsas de café."
+                ],
+                mapQuery: "Nim Pot, Antigua Guatemala"
+            },
+            {
+                day: 13,
+                date: "LUN 14 DIC",
+                phase: 4,
+                title: "Traslado al aeropuerto y vuelo de regreso",
+                location: "Antigua Guatemala → Aeropuerto La Aurora (GUA)",
+                description: "Traslado de madrugada al aeropuerto La Aurora para el vuelo de regreso.",
+                icons: ["fa-van-shuttle", "fa-plane-departure", "fa-passport"],
+                schedule: [
+                    { time: "Madrugada", activity: "Recogida puntual en hotel de Antigua hacia Ciudad de Guatemala (aprox. 1h - 1h 30m según tráfico)." },
+                    { time: "Mañana", activity: "Check-in en Aeropuerto Internacional La Aurora, migración y embarque de regreso." }
+                ],
+                tips: [
+                    "Sal con al menos 3.5 a 4 horas de anticipación respecto a la hora de tu vuelo internacional.",
+                    "Ten a mano pasaporte, pase de abordar y formularios digitales de salida si aplican."
+                ],
+                mapQuery: "Aeropuerto Internacional La Aurora, Guatemala"
+            }
+        ];
+
+        const defaultPackingItems = [
+            { id: "p1", text: "Pasaporte vigente y copias digitales en el teléfono", checked: false },
+            { id: "p2", text: "Efectivo en Quetzales (GTQ) para lanchas y entradas", checked: false },
+            { id: "p3", text: "Chaqueta térmica, gorro y guantes (Volcán Acatenango)", checked: false },
+            { id: "p4", text: "Botas de trekking con buen agarre + calzado cómodo para empedrado", checked: false },
+            { id: "p5", text: "Zapatos acuáticos / sandalias de agua (Semuc Champey y Atitlán)", checked: false },
+            { id: "p6", text: "Traje de baño, toalla de secado rápido y bolsa seca (dry bag)", checked: false },
+            { id: "p7", text: "Linterna frontal o de mano + batería portátil (power bank)", checked: false },
+            { id: "p8", text: "Bloqueador solar, repelente de insectos y botiquín básico", checked: false }
+        ];
+
+        // Estado de la aplicación persistido en localStorage
+        let appState = {
+            completedDays: JSON.parse(localStorage.getItem('gt_completed_days') || '[]'),
+            notes: JSON.parse(localStorage.getItem('gt_day_notes') || '{}'),
+            packing: JSON.parse(localStorage.getItem('gt_packing_list') || JSON.stringify(defaultPackingItems)),
+            activePhase: 'all',
+            searchQuery: '',
+            currentModalDay: null
+        };
+
+        function saveState() {
+            localStorage.setItem('gt_completed_days', JSON.stringify(appState.completedDays));
+            localStorage.setItem('gt_day_notes', JSON.stringify(appState.notes));
+            localStorage.setItem('gt_packing_list', JSON.stringify(appState.packing));
+        }
+
+        // Renderizado principal del itinerario
+        function renderItinerary() {
+            const container = document.getElementById('itinerary-container');
+            container.innerHTML = '';
+
+            const query = appState.searchQuery.toLowerCase().trim();
+            let totalVisible = 0;
+
+            phasesData.forEach(phase => {
+                if (appState.activePhase !== 'all' && Number(appState.activePhase) !== phase.id) {
+                    return;
+                }
+
+                const phaseDays = itineraryDays.filter(d => {
+                    const matchPhase = d.phase === phase.id;
+                    const matchQuery = !query || 
+                        d.title.toLowerCase().includes(query) ||
+                        d.location.toLowerCase().includes(query) ||
+                        d.description.toLowerCase().includes(query) ||
+                        d.date.toLowerCase().includes(query);
+                    return matchPhase && matchQuery;
+                });
+
+                if (phaseDays.length === 0) return;
+                totalVisible += phaseDays.length;
+
+                const section = document.createElement('section');
+                section.className = "space-y-4";
+
+                // Cabecera de Fase
+                section.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b-2 ${phase.borderCol}">
+                        <div class="flex items-center gap-3">
+                            <span class="w-10 h-10 rounded-xl ${phase.headerBg} text-white flex items-center justify-center shadow-sm text-lg">
+                                <i class="fa-solid ${phase.icon}"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">${phase.title}</h2>
+                                <p class="text-xs sm:text-sm font-medium text-slate-500">${phase.subtitle}</p>
+                            </div>
+                        </div>
+                        <span class="self-start sm:self-center text-xs font-bold px-3 py-1 rounded-full ${phase.badgeBg}">
+                            ${phaseDays.filter(d => appState.completedDays.includes(d.day)).length} de ${phaseDays.length} días listos
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="grid-phase-${phase.id}"></div>
+                `;
+
+                container.appendChild(section);
+                const grid = section.querySelector(`#grid-phase-${phase.id}`);
+
+                phaseDays.forEach(dayObj => {
+                    const isCompleted = appState.completedDays.includes(dayObj.day);
+                    const hasNote = appState.notes[dayObj.day] && appState.notes[dayObj.day].trim().length > 0;
+                    const dayNumFormatted = String(dayObj.day).padStart(2, '0');
+
+                    const card = document.createElement('article');
+                    card.className = `card-hover bg-white rounded-2xl border ${isCompleted ? 'border-teal-300 bg-teal-50/20' : 'border-slate-200'} p-5 flex flex-col justify-between shadow-sm relative overflow-hidden`;
+
+                    card.innerHTML = `
+                        ${isCompleted ? '<div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-xl uppercase tracking-wider"><i class="fa-solid fa-check mr-1"></i>Completado</div>' : ''}
+                        <div>
+                            <!-- Top badge día y fecha -->
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-9 h-9 rounded-xl ${phase.headerBg} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
+                                        ${dayNumFormatted}
+                                    </span>
+                                    <div>
+                                        <span class="block text-xs font-bold text-slate-800 tracking-wide">${dayObj.date}</span>
+                                        <span class="block text-[11px] text-slate-500 font-medium truncate max-w-[180px]" title="${dayObj.location}">
+                                            <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${dayObj.location.split('→').pop().trim()}
+                                        </span>
+                                    </div>
+                                </div>
+                                <button onclick="toggleDayComplete(${dayObj.day}, event)" title="${isCompleted ? 'Marcar como pendiente' : 'Marcar día completado'}" 
+                                    class="w-9 h-9 rounded-full border-2 flex items-center justify-center transition cursor-pointer ${isCompleted ? 'bg-teal-500 border-teal-500 text-white' : 'border-slate-300 text-slate-300 hover:border-teal-500 hover:text-teal-500'}">
+                                    <i class="fa-solid fa-check text-sm"></i>
+                                </button>
+                            </div>
+
+                            <!-- Título y descripción -->
+                            <h3 class="font-bold text-lg text-slate-900 leading-snug mb-2 ${isCompleted ? 'line-through decoration-teal-500/50 text-slate-600' : ''}">
+                                ${dayObj.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                ${dayObj.description}
+                            </p>
+                        </div>
+
+                        <!-- Footer de Tarjeta -->
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                ${dayObj.icons.map(ic => `
+                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs">
+                                        <i class="fa-solid ${ic}"></i>
+                                    </span>
+                                `).join('')}
+                                ${hasNote ? '<span title="Tiene notas personales" class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs"><i class="fa-solid fa-note-sticky"></i></span>' : ''}
+                            </div>
+
+                            <button onclick="openDayModal(${dayObj.day})" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-2 rounded-xl transition cursor-pointer">
+                                <span>Guía del día</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    `;
+
+                    grid.appendChild(card);
+                });
+            });
+
+            if (totalVisible === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-solid fa-compass text-4xl text-slate-300 mb-3"></i>
+                        <h3 class="text-lg font-bold text-slate-700">No se encontraron actividades</h3>
+                        <p class="text-sm text-slate-500 mt-1">Intenta con otro término de búsqueda o selecciona "Todas las Fases".</p>
+                    </div>
+                `;
+            }
+
+            updateProgressUI();
+        }
+
+        // Actualizar barras de progreso y tarjeta "Siguiente Etapa"
+        function updateProgressUI() {
+            const total = itineraryDays.length;
+            const count = appState.completedDays.length;
+            const pct = Math.round((count / total) * 100);
+
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-text').textContent = `${count} / ${total} días completados (${pct}%)`;
+
+            document.getElementById('progress-bar-mobile').style.width = `${pct}%`;
+            document.getElementById('progress-text-mobile').textContent = `${count}/${total} (${pct}%)`;
+
+            // Encontrar el primer día no completado
+            const nextDay = itineraryDays.find(d => !appState.completedDays.includes(d.day)) || itineraryDays[itineraryDays.length - 1];
+            const nextNum = String(nextDay.day).padStart(2, '0');
+
+            if (count === total) {
+                document.getElementById('next-day-date').textContent = "¡COMPLETADO!";
+                document.getElementById('next-day-title').textContent = "¡Aventura en Guatemala finalizada!";
+                document.getElementById('next-day-desc').textContent = "Has completado los 13 días del itinerario. ¡Buen viaje de regreso!";
+                document.getElementById('next-day-btn').setAttribute('data-day', 13);
+            } else {
+                document.getElementById('next-day-date').textContent = nextDay.date;
+                document.getElementById('next-day-title').textContent = `Día ${nextNum}: ${nextDay.title}`;
+                document.getElementById('next-day-desc').textContent = nextDay.description;
+                document.getElementById('next-day-btn').setAttribute('data-day', nextDay.day);
+            }
+        }
+
+        function openNextDayDetail() {
+            const dayId = Number(document.getElementById('next-day-btn').getAttribute('data-day')) || 1;
+            openDayModal(dayId);
+        }
+
+        // Alternar estado completado de un día
+        function toggleDayComplete(dayNum, event) {
+            if (event) event.stopPropagation();
+            const index = appState.completedDays.indexOf(dayNum);
+            if (index > -1) {
+                appState.completedDays.splice(index, 1);
+                showToast(`Día ${String(dayNum).padStart(2, '0')} marcado como pendiente`);
+            } else {
+                appState.completedDays.push(dayNum);
+                showToast(`¡Día ${String(dayNum).padStart(2, '0')} completado!`);
+            }
+            saveState();
+            renderItinerary();
+
+            if (appState.currentModalDay === dayNum) {
+                updateModalCompleteButton(dayNum);
+            }
+        }
+
+        function toggleCurrentModalDayComplete() {
+            if (appState.currentModalDay) {
+                toggleDayComplete(appState.currentModalDay);
+            }
+        }
+
+        // Filtrar por fase
+        function filterPhase(phaseId) {
+            appState.activePhase = phaseId;
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                const btnPhase = btn.getAttribute('data-phase');
+                if (String(btnPhase) === String(phaseId)) {
+                    btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900', 'font-bold');
+                } else {
+                    btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900', 'font-bold');
+                }
+            });
+            renderItinerary();
+        }
+
+        // Búsqueda
+        function handleSearch() {
+            appState.searchQuery = document.getElementById('search-input').value;
+            renderItinerary();
+        }
+
+        // Abrir modal con detalle del día
+        function openDayModal(dayNum) {
+            const dayObj = itineraryDays.find(d => d.day === dayNum);
+            if (!dayObj) return;
+            const phase = phasesData.find(p => p.id === dayObj.phase);
+
+            appState.currentModalDay = dayNum;
+
+            const headerBg = document.getElementById('modal-header-bg');
+            headerBg.className = `p-6 text-white relative ${phase.headerBg}`;
+
+            document.getElementById('modal-phase-badge').textContent = phase.title;
+            document.getElementById('modal-date').textContent = dayObj.date;
+            document.getElementById('modal-title').textContent = `Día ${String(dayObj.day).padStart(2, '0')}: ${dayObj.title}`;
+            document.getElementById('modal-location').textContent = dayObj.location;
+            document.getElementById('modal-desc').textContent = dayObj.description;
+
+            // Cronograma
+            const scheduleEl = document.getElementById('modal-schedule');
+            scheduleEl.innerHTML = dayObj.schedule.map(item => `
+                <div class="flex items-start gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shadow-2xs">
+                        ${item.time}
+                    </span>
+                    <p class="text-sm text-slate-700">${item.activity}</p>
+                </div>
+            `).join('');
+
+            // Tips
+            const tipsEl = document.getElementById('modal-tips');
+            tipsEl.innerHTML = dayObj.tips.map(t => `<li>${t}</li>`).join('');
+
+            // Notas personales
+            const notesInput = document.getElementById('modal-notes');
+            notesInput.value = appState.notes[dayNum] || '';
+            notesInput.oninput = function() {
+                appState.notes[dayNum] = this.value;
+                saveState();
+                const indicator = document.getElementById('note-saved-indicator');
+                indicator.style.opacity = '1';
+                clearTimeout(window.noteTimeout);
+                window.noteTimeout = setTimeout(() => {
+                    indicator.style.opacity = '0';
+                    renderItinerary();
+                }, 1200);
+            };
+
+            // Enlace a Google Maps
+            document.getElementById('modal-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dayObj.mapQuery)}`;
+
+            updateModalCompleteButton(dayNum);
+
+            const modal = document.getElementById('day-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateModalCompleteButton(dayNum) {
+            const isCompleted = appState.completedDays.includes(dayNum);
+            const btn = document.getElementById('modal-complete-btn');
+            if (isCompleted) {
+                btn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm cursor-pointer bg-slate-200 text-slate-700 hover:bg-slate-300";
+                btn.innerHTML = `<i class="fa-solid fa-rotate-left"></i><span>Marcar como Pendiente</span>`;
+            } else {
+                btn.className = "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm cursor-pointer bg-teal-600 text-white hover:bg-teal-700";
+                btn.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Completar Día ${String(dayNum).padStart(2, '0')}</span>`;
+            }
+        }
+
+        function closeDayModal() {
+            const modal = document.getElementById('day-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            appState.currentModalDay = null;
+        }
+
+        // Checklist de equipaje
+        function openChecklistModal() {
+            renderPackingList();
+            const modal = document.getElementById('checklist-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeChecklistModal() {
+            const modal = document.getElementById('checklist-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderPackingList() {
+            const container = document.getElementById('packing-list-container');
+            container.innerHTML = appState.packing.map((item, idx) => `
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border ${item.checked ? 'bg-teal-50/50 border-teal-200' : 'bg-white border-slate-200'} hover:bg-slate-50 cursor-pointer transition">
+                    <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="togglePackingItem(${idx})" class="w-4 h-4 text-teal-600 rounded border-slate-300 focus:ring-teal-500 cursor-pointer">
+                    <span class="text-sm ${item.checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${item.text}</span>
+                </label>
+            `).join('');
+        }
+
+        function togglePackingItem(idx) {
+            appState.packing[idx].checked = !appState.packing[idx].checked;
+            saveState();
+            renderPackingList();
+        }
+
+        // Reiniciar progreso
+        function resetProgress() {
+            if (appState.completedDays.length === 0) {
+                showToast("El progreso ya está en 0%");
+                return;
+            }
+            appState.completedDays = [];
+            saveState();
+            renderItinerary();
+            showToast("Progreso del viaje reiniciado");
+        }
+
+        // Toast notificación
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
+        }
+
+        // Cerrar modales al hacer clic fuera o presionar Escape
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('day-modal')) closeDayModal();
+            if (e.target === document.getElementById('checklist-modal')) closeChecklistModal();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDayModal();
+                closeChecklistModal();
+            }
+        });
+
+        // Inicializar aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            renderItinerary();
+        });
+    </script>
+</body>
+</html>
