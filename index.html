@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Itinerario Guatemala - 13 Días | Guía Interactiva</title>
+    <title>Itinerario Guatemala - 13 Días | Guía Interactiva Completa</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -33,7 +33,6 @@
         }
     </script>
     <style>
-        /* Estilos personalizados para desplazamiento suave y detalles visuales */
         html {
             scroll-behavior: smooth;
         }
@@ -47,7 +46,6 @@
             transform: translateY(-4px);
             box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -67,35 +65,43 @@
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
 
     <!-- Barra de Navegación Superior Fija -->
-    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex items-center space-x-3">
+            <div class="flex justify-between items-center h-16 gap-2">
+                <div class="flex items-center space-x-2.5 shrink-0">
                     <span class="text-2xl">🇬🇹</span>
                     <div>
-                        <span class="font-bold text-slate-900 text-lg tracking-tight block leading-none">Guatemala</span>
-                        <span class="text-xs font-medium text-teal-600">02 Dic – 14 Dic · 13 Días</span>
+                        <span class="font-bold text-slate-900 text-base sm:text-lg tracking-tight block leading-none">Guatemala</span>
+                        <span class="text-[11px] font-medium text-teal-600">02 – 14 Dic · 13 Días</span>
                     </div>
                 </div>
 
-                <!-- Progreso General del Viaje -->
-                <div class="hidden md:flex items-center space-x-4 flex-1 max-w-md mx-8">
+                <!-- Progreso General del Viaje (Desktop) -->
+                <div class="hidden lg:flex items-center space-x-4 flex-1 max-w-xs mx-4">
                     <div class="w-full">
                         <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
-                            <span>Progreso del viaje</span>
-                            <span id="progress-text">0 / 13 días completados (0%)</span>
+                            <span>Progreso</span>
+                            <span id="progress-text">0 / 13 (0%)</span>
                         </div>
-                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                            <div id="progress-bar" class="bg-gradient-to-r from-teal-500 to-sky-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-gradient-to-r from-teal-500 to-sky-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Botones de Acción Rápida -->
-                <div class="flex items-center space-x-2">
-                    <button onclick="openChecklistModal()" class="inline-flex items-center px-3 py-2 rounded-xl text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
-                        <i class="fa-solid fa-suitcase-rolling mr-2"></i>
-                        <span class="hidden sm:inline">Equipaje & Tips</span>
+                <div class="flex items-center space-x-1.5 sm:space-x-2">
+                    <button onclick="openHotelsModal()" class="inline-flex items-center px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition cursor-pointer">
+                        <i class="fa-solid fa-bed sm:mr-1.5"></i>
+                        <span class="hidden sm:inline">Hoteles (Q175-Q220)</span>
+                    </button>
+                    <button onclick="openTransportModal()" class="inline-flex items-center px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 transition cursor-pointer">
+                        <i class="fa-solid fa-van-shuttle sm:mr-1.5"></i>
+                        <span class="hidden sm:inline">Transportes & Agencias</span>
+                    </button>
+                    <button onclick="openChecklistModal()" class="inline-flex items-center px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 transition cursor-pointer">
+                        <i class="fa-solid fa-suitcase-rolling sm:mr-1.5"></i>
+                        <span class="hidden md:inline">Equipaje</span>
                     </button>
                     <button onclick="resetProgress()" title="Reiniciar progreso" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
                         <i class="fa-solid fa-rotate-right"></i>
@@ -104,7 +110,7 @@
             </div>
         </div>
         <!-- Barra de progreso móvil -->
-        <div class="md:hidden bg-slate-100 px-4 py-1.5 border-t border-slate-200">
+        <div class="lg:hidden bg-slate-100 px-4 py-1.5 border-t border-slate-200">
             <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
                 <span>Avance del itinerario</span>
                 <span id="progress-text-mobile">0/13 (0%)</span>
@@ -118,23 +124,28 @@
     <!-- Hero Banner -->
     <header class="hero-gradient text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12 relative z-10">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
                 <div class="max-w-2xl">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-teal-200 text-xs font-semibold uppercase tracking-wider mb-3">
-                        <i class="fa-solid fa-compass"></i> Guía de Ruta Planificada
+                        <i class="fa-solid fa-compass"></i> Guía Operativa · Horarios, Maps, Transporte y Hoteles
                     </div>
                     <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight mb-3">
                         Itinerario Guatemala <span class="text-amber-300">13 Días</span>
                     </h1>
-                    <p class="text-sky-100 text-base sm:text-lg font-light mb-4">
-                        "Un país, mil paisajes, una sola aventura." Explora día a día cada destino, marca tus etapas completadas, consulta recomendaciones logísticas y guarda tus notas personales.
+                    <p class="text-sky-100 text-sm sm:text-base font-light mb-4">
+                        Planificación detallada hora por hora con enlaces directos a Google Maps, contactos reales de shuttles/buses, agencias para Acatenango y selección de hoteles (~$80.000 – $100.000 COP / Q175 – Q220 GTQ por noche).
                     </p>
-                    <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-medium">
-                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-leaf text-emerald-300 mr-1.5"></i>Naturaleza</span>
-                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-mountain text-rose-300 mr-1.5"></i>Aventura</span>
-                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-masks-theater text-amber-300 mr-1.5"></i>Cultura</span>
-                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15"><i class="fa-solid fa-landmark text-purple-300 mr-1.5"></i>Tradición</span>
+                    <div class="flex flex-wrap gap-2 text-xs font-medium">
+                        <button onclick="openHotelsModal()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20 transition cursor-pointer">
+                            <i class="fa-solid fa-hotel text-amber-300 mr-1.5"></i>Ver 12 Hoteles (Q175–Q220)
+                        </button>
+                        <button onclick="openTransportModal()" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg border border-white/20 transition cursor-pointer">
+                            <i class="fa-solid fa-route text-emerald-300 mr-1.5"></i>Contactos Shuttle & Volcán
+                        </button>
+                        <span class="bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+                            <i class="fa-solid fa-coins text-sky-300 mr-1.5"></i>Tasa Ref: $1.000 COP ≈ Q2,18 GTQ
+                        </span>
                     </div>
                 </div>
 
@@ -147,7 +158,7 @@
                     <h3 id="next-day-title" class="text-lg font-bold text-white mb-1">Día 01: Llegada y traslado a Lanquín</h3>
                     <p id="next-day-desc" class="text-xs text-sky-100 line-clamp-2 mb-4">Llegada a Ciudad de Guatemala a mediodía y traslado directo por carretera a Lanquín.</p>
                     <button id="next-day-btn" onclick="openNextDayDetail()" class="w-full py-2.5 px-4 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm rounded-xl transition shadow-md flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Ver plan del día</span>
+                        <span>Ver plan hora por hora</span>
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
@@ -158,7 +169,6 @@
     <!-- Filtros por Fase y Buscador -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <!-- Botones de Filtro por Fase -->
             <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="phase-filters">
                 <button onclick="filterPhase('all')" data-phase="all" class="phase-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white whitespace-nowrap transition cursor-pointer">
                     Todas las Fases (13)
@@ -177,17 +187,16 @@
                 </button>
             </div>
 
-            <!-- Buscador Rápido -->
             <div class="relative w-full md:w-64">
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Buscar lugar o actividad..." class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-teal-500 rounded-xl text-sm outline-none transition">
+                <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Buscar lugar, hotel o bus..." class="w-full pl-9 pr-4 py-2 bg-slate-100 border border-transparent focus:bg-white focus:border-teal-500 rounded-xl text-sm outline-none transition">
             </div>
         </div>
     </section>
 
     <!-- Contenedor Principal del Itinerario -->
     <main id="itinerary-container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
-        <!-- Se renderiza dinámicamente mediante JavaScript -->
+        <!-- Renderizado dinámico JS -->
     </main>
 
     <!-- Footer Turismo Responsable -->
@@ -196,7 +205,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left">
                     <p class="font-serif italic text-xl text-white mb-1">"Guatemala, un viaje que se vive con el alma"</p>
-                    <p class="text-xs text-slate-400">Planificador interactivo de ruta · Guarda automáticamente tu progreso en este dispositivo.</p>
+                    <p class="text-xs text-slate-400">Guía de viaje interactiva · Precios referenciales sujetos a temporada alta (Diciembre).</p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-3">
                     <span class="px-3.5 py-2 rounded-xl bg-amber-900/40 border border-amber-700/50 text-amber-200 text-xs font-bold tracking-wide uppercase">
@@ -213,12 +222,12 @@
         </div>
     </footer>
 
-    <!-- Modal Detalle del Día -->
-    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 animate-fadeIn">
+    <!-- Modal Detalle del Día (Hora por hora, Maps, Transporte y Hoteles del destino) -->
+    <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
             <!-- Cabecera Modal -->
             <div id="modal-header-bg" class="p-6 text-white relative">
-                <button onclick="closeDayModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/20 hover:bg-black/40 text-white flex items-center justify-center transition cursor-pointer">
+                <button onclick="closeDayModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
                 <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider opacity-90 mb-1">
@@ -227,24 +236,57 @@
                     <span id="modal-date">MIÉ 02 DIC</span>
                 </div>
                 <h2 id="modal-title" class="text-2xl sm:text-3xl font-bold pr-8">Día 01: Destino</h2>
-                <div class="mt-3 inline-flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full text-xs font-medium">
-                    <i class="fa-solid fa-location-dot text-amber-300"></i>
-                    <span id="modal-location">Ubicación</span>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 bg-black/20 px-3 py-1 rounded-full text-xs font-medium">
+                        <i class="fa-solid fa-location-dot text-amber-300"></i>
+                        <span id="modal-location">Ubicación</span>
+                    </span>
+                    <span id="modal-overnight-badge" class="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">
+                        <i class="fa-solid fa-moon text-amber-200"></i>
+                        <span id="modal-overnight">Noche en: Lanquín</span>
+                    </span>
                 </div>
             </div>
 
             <!-- Cuerpo Modal -->
-            <div class="p-6 space-y-6">
+            <div class="p-5 sm:p-6 space-y-6">
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Resumen de la Jornada</h4>
-                    <p id="modal-desc" class="text-slate-700 text-base leading-relaxed"></p>
+                    <p id="modal-desc" class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium"></p>
                 </div>
 
-                <!-- Cronograma / Hitos del día -->
+                <!-- Cronograma Detallado por Horas con Links a Maps -->
                 <div>
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Planificación Sugerida</h4>
-                    <div id="modal-schedule" class="space-y-3">
-                        <!-- Items dinámicos -->
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <i class="fa-regular fa-clock text-teal-600 mr-1.5"></i>Itinerario Segmentado por Horas & Ubicaciones
+                        </h4>
+                        <span class="text-[11px] text-slate-400">Clic en cada pin para abrir Google Maps</span>
+                    </div>
+                    <div id="modal-schedule" class="space-y-3 border-l-2 border-slate-200 ml-2 pl-4">
+                        <!-- Items horarios dinámicos -->
+                    </div>
+                </div>
+
+                <!-- Logística de Transporte / Agencia Específica del Día -->
+                <div id="modal-logistics-box" class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
+                    <h4 class="text-sm font-bold text-sky-950 flex items-center gap-2">
+                        <i class="fa-solid fa-route text-sky-600"></i>
+                        <span id="modal-logistics-title">Logística de Traslado y Contactos</span>
+                    </h4>
+                    <div id="modal-logistics-content" class="text-xs sm:text-sm text-sky-900 space-y-2">
+                        <!-- Contenido dinámico -->
+                    </div>
+                </div>
+
+                <!-- Hoteles Recomendados para esa noche (Rango $80k - $100k COP / Q175 - Q220) -->
+                <div id="modal-hotels-section">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700">
+                            <i class="fa-solid fa-bed mr-1.5"></i>Opciones de Hotel Recomendadas (Q175 – Q220 / ~$80k–$100k COP)
+                        </h4>
+                    </div>
+                    <div id="modal-hotels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Tarjetas de hotel dinámicas -->
                     </div>
                 </div>
 
@@ -261,10 +303,10 @@
                 <!-- Notas Personales del Viajero -->
                 <div>
                     <label for="modal-notes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-                        <i class="fa-solid fa-pen-to-square mr-1 text-teal-600"></i> Mis Notas / Reservas / Horarios
+                        <i class="fa-solid fa-pen-to-square mr-1 text-teal-600"></i> Mis Notas / Confirmaciones / Horarios de Vuelo o Bus
                     </label>
-                    <textarea id="modal-notes" rows="3" placeholder="Escribe aquí números de reserva, nombre del hotel, punto de encuentro o recordatorios..." class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-700 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition"></textarea>
-                    <div class="flex justify-end mt-1.5">
+                    <textarea id="modal-notes" rows="2" placeholder="Guarda aquí tu código de reserva de hotel, contacto del shuttle o recordatorios..." class="w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-700 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 outline-none transition"></textarea>
+                    <div class="flex justify-end mt-1">
                         <span id="note-saved-indicator" class="text-xs text-teal-600 font-medium opacity-0 transition-opacity">✓ Nota guardada automáticamente</span>
                     </div>
                 </div>
@@ -272,11 +314,161 @@
                 <!-- Footer Acciones Modal -->
                 <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <a id="modal-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
-                        <i class="fa-solid fa-map-location-dot text-sky-600"></i> Ver en Google Maps
+                        <i class="fa-solid fa-map-location-dot text-sky-600"></i> Ver Zona en Google Maps
                     </a>
                     <button id="modal-complete-btn" onclick="toggleCurrentModalDayComplete()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition shadow-sm cursor-pointer">
                         <!-- Texto dinámico -->
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Directorio de Hoteles (Presupuesto $80.000 - $100.000 COP / Q175 - Q220 GTQ) -->
+    <div id="hotels-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-start justify-between pb-4 border-b border-slate-100 gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-hotel"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Hoteles Recomendados por Destino</h3>
+                        <p class="text-xs text-slate-500">Rango objetivo: <strong>$80.000 – $100.000 COP/noche</strong> (Equivalente aprox. <strong>Q175 – Q220 GTQ</strong> / $22–$28 USD)</p>
+                    </div>
+                </div>
+                <button onclick="closeHotelsModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-6" id="hotels-directory-content">
+                <!-- Se llena por JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Directorio de Transportes y Agencia Acatenango -->
+    <div id="transport-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/65 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-6">
+            <div class="flex items-start justify-between pb-4 border-b border-slate-100 gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-van-shuttle"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Logística de Traslados, Buses Públicos & Acatenango</h3>
+                        <p class="text-xs text-slate-500">Puntos de abordaje exactos, tarifas referenciales y contactos directos</p>
+                    </div>
+                </div>
+                <button onclick="closeTransportModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="py-4 space-y-5 text-sm">
+                <!-- Bloque 1: Semuc Champey -->
+                <div class="bg-teal-50/60 border border-teal-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-bold text-teal-950 text-base"><i class="fa-solid fa-leaf text-teal-600 mr-2"></i>1. Ciudad de Guatemala → Lanquín / Semuc Champey (Días 1 al 3)</h4>
+                        <span class="text-xs font-bold bg-teal-600 text-white px-2.5 py-0.5 rounded-full">Duración: 7 a 8.5 hrs</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                        <div class="bg-white p-3 rounded-xl border border-teal-100">
+                            <p class="font-bold text-slate-900 mb-1">Opción A: Shuttle Turístico Directo (Recomendado)</p>
+                            <ul class="space-y-1">
+                                <li>• <strong>Operadores:</strong> Adrenalina Tours / Atitrans / Guatemala Transportation.</li>
+                                <li>• <strong>Horarios:</strong> Salida día ~09:00–09:40 AM (US$40–$45 / ~Q310–Q350) o Shuttle Nocturno 23:50 PM (US$50) si llegas tarde.</li>
+                                <li>• <strong>Puntos de abordaje:</strong> Aeropuerto La Aurora (GUA), Zona Viva o McDonald's Utatlán (Calzada Roosevelt, Zona 11).</li>
+                                <li>• <strong>Contacto WhatsApp:</strong> Adrenalina Tours <span class="font-mono font-bold text-teal-700">+502 5308-5106</span> | Atitrans <span class="font-mono font-bold text-teal-700">+502 3465-2828</span>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-teal-100">
+                            <p class="font-bold text-slate-900 mb-1">Opción B: Transporte Público (Bus Pullman + Microbús)</p>
+                            <ul class="space-y-1">
+                                <li>• <strong>Tramo 1 (GUA → Cobán):</strong> Bus <em>Transportes Monja Blanca</em> desde Terminal Zona 1 (8a Av. 15-16). Salidas cada hora hasta las 17:00 (4.5 hrs, ~Q90–Q110).</li>
+                                <li>• <strong>Tramo 2 (Cobán → Lanquín):</strong> Microbuses colectivos desde la terminal detrás del Mercado Talpetate en Cobán (2.5 hrs, ~Q40).</li>
+                                <li>• <strong>Tramo 3 (Lanquín → Parque Semuc):</strong> Pick-up 4x4 obligatorio en el parque central de Lanquín (45 min, Q40 por trayecto).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Terminal+Monja+Blanca+8a+Avenida+15-16+Zona+1+Guatemala" target="_blank" class="text-xs font-semibold bg-white border border-teal-300 text-teal-800 px-3 py-1.5 rounded-lg hover:bg-teal-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Terminal Monja Blanca Z1
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=McDonald's+Utatlan+Calzada+Roosevelt+Guatemala" target="_blank" class="text-xs font-semibold bg-white border border-teal-300 text-teal-800 px-3 py-1.5 rounded-lg hover:bg-teal-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Punto Shuttle Utatlán
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Parque+Central+San+Agustin+Lanquin+Guatemala" target="_blank" class="text-xs font-semibold bg-white border border-teal-300 text-teal-800 px-3 py-1.5 rounded-lg hover:bg-teal-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Parque Lanquín (Pick-ups 4x4)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Agencia Volcán Acatenango -->
+                <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-bold text-rose-950 text-base"><i class="fa-solid fa-mountain text-rose-600 mr-2"></i>2. Agencia Tour Volcán Acatenango 2D/1N (Días 4 y 5)</h4>
+                        <span class="text-xs font-bold bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Salida desde Antigua 07:30 AM</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+                        <div class="bg-white p-3 rounded-xl border border-rose-100">
+                            <p class="font-bold text-rose-800">Cyman Travel (Muy recomendada)</p>
+                            <p class="mt-1">Incluye transporte desde hotel en Antigua, guías certificados, 3 comidas, tienda/cabaña, sleeping bag -0°C y equipo de abrigo.</p>
+                            <p class="mt-1.5 font-semibold">WhatsApp: <span class="font-mono text-rose-700">+502 3468-0911</span></p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Cyman+Travel+Antigua+Guatemala" target="_blank" class="inline-block mt-2 text-sky-700 font-semibold hover:underline"><i class="fa-solid fa-location-dot mr-1"></i>Ver en Maps</a>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-rose-100">
+                            <p class="font-bold text-rose-800">Wicho & Charlie's</p>
+                            <p class="mt-1">Campamento con cabañas privadas/compartidas frente al Volcán de Fuego, préstamo gratuito de chaquetas, guantes y gorros.</p>
+                            <p class="mt-1.5 font-semibold">Web: <span class="text-slate-600">wichoandcharlies.com</span></p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wicho+and+Charlie's+Antigua+Guatemala" target="_blank" class="inline-block mt-2 text-sky-700 font-semibold hover:underline"><i class="fa-solid fa-location-dot mr-1"></i>Ver sede en Maps</a>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-rose-100">
+                            <p class="font-bold text-rose-800">Marvelus Travel / Soy Tours</p>
+                            <p class="mt-1">Excelente relación calidad-precio (~US$85–$110), grupos medianos y opción de ascenso parcial en 4x4 si se requiere.</p>
+                            <p class="mt-1.5 font-semibold">Punto inicio: <span class="text-slate-600">Aldea La Soledad</span></p>
+                            <a href="https://www.google.com/maps/search/?api=1&query=La+Soledad+Acatenango+Guatemala" target="_blank" class="inline-block mt-2 text-sky-700 font-semibold hover:underline"><i class="fa-solid fa-location-dot mr-1"></i>Sendero La Soledad</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 3: Traslado Lago Atitlán y Lanchas -->
+                <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <h4 class="font-bold text-sky-950 text-base"><i class="fa-solid fa-water text-sky-600 mr-2"></i>3. Antigua Guatemala ↔ Lago Atitlán (Panajachel) & Lanchas (Días 5 al 9)</h4>
+                        <span class="text-xs font-bold bg-sky-600 text-white px-2.5 py-0.5 rounded-full">Duración: 2.5 a 3 hrs</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                        <div class="bg-white p-3 rounded-xl border border-sky-100">
+                            <p class="font-bold text-slate-900 mb-1">Shuttle Puerta a Puerta (Antigua ↔ Panajachel)</p>
+                            <ul class="space-y-1">
+                                <li>• <strong>Empresa:</strong> ATITRANS / Guatemala Transportation.</li>
+                                <li>• <strong>Horarios:</strong> Salidas diarias 08:00 AM, 12:30 PM y 04:00 PM (Ideal el 4:00 PM tras bajar del Acatenango).</li>
+                                <li>• <strong>Costo:</strong> US$18 – $20 p/p (~Q140–Q155).</li>
+                                <li>• <strong>WhatsApp 24/7 Atitrans:</strong> <span class="font-mono font-bold text-sky-700">+502 3465-2828</span> | Oficina Panajachel: <span class="font-mono">+502 7762-0146</span>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-sky-100">
+                            <p class="font-bold text-slate-900 mb-1">Lanchas Públicas entre Pueblos del Lago</p>
+                            <ul class="space-y-1">
+                                <li>• <strong>Muelles en Panajachel:</strong> Muelle Tzanjuyú (hacia San Pedro, San Juan, San Marcos) y Muelle Playa Pública (hacia Santiago Atitlán).</li>
+                                <li>• <strong>Frecuencia y Tarifa:</strong> Cada 20–30 min de 06:30 AM a 05:30 PM. Costo: Q15 a Q25 por trayecto (pago en efectivo al abordar).</li>
+                                <li>• <strong>Retorno Atitlán → Antigua (Día 9):</strong> Shuttles 09:00 AM, 12:00 PM y 04:00 PM.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Atitrans+Calle+Santander+Panajachel+Guatemala" target="_blank" class="text-xs font-semibold bg-white border border-sky-300 text-sky-800 px-3 py-1.5 rounded-lg hover:bg-sky-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Oficina Atitrans Panajachel
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Embarcadero+Tzanjuyu+Panajachel+Guatemala" target="_blank" class="text-xs font-semibold bg-white border border-sky-300 text-sky-800 px-3 py-1.5 rounded-lg hover:bg-sky-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Muelle Tzanjuyú (San Juan/San Pedro)
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Muelle+Publico+Panajachel+Santiago+Atitlan" target="_blank" class="text-xs font-semibold bg-white border border-sky-300 text-sky-800 px-3 py-1.5 rounded-lg hover:bg-sky-100 transition">
+                            <i class="fa-solid fa-map-pin mr-1"></i>Maps: Muelle Santiago Atitlán
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -303,19 +495,19 @@
             <div class="py-4 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                     <div>
-                        <span class="font-bold text-slate-700 block"><i class="fa-solid fa-coins text-amber-500 mr-1"></i> Moneda:</span>
-                        <span class="text-slate-600">Quetzal (GTQ). Lleva efectivo para lanchas en Atitlán, entradas y mercados.</span>
+                        <span class="font-bold text-slate-700 block"><i class="fa-solid fa-coins text-amber-500 mr-1"></i> Cambio & Presupuesto:</span>
+                        <span class="text-slate-600">$80.000–$100.000 COP ≈ Q175–Q220 GTQ. Lleva dólares en buen estado para cambiar en aeropuerto o retira Quetzales en cajeros 5B/BI.</span>
                     </div>
                     <div>
                         <span class="font-bold text-slate-700 block"><i class="fa-solid fa-temperature-half text-rose-500 mr-1"></i> Clima Diciembre:</span>
-                        <span class="text-slate-600">Época seca. Cálido en Semuc, templado en Antigua/Atitlán y frío bajo cero en Acatenango.</span>
+                        <span class="text-slate-600">Época seca. Cálido en Semuc (28°C), templado en Antigua/Atitlán (22°C) y bajo cero (-2°C) en Acatenango.</span>
                     </div>
                 </div>
 
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Lista de Equipaje Esencial (Marca lo listo)</h4>
                     <div id="packing-list-container" class="space-y-2">
-                        <!-- Items de equipaje dinámicos -->
+                        <!-- Items dinámicos -->
                     </div>
                 </div>
             </div>
@@ -335,7 +527,141 @@
     </div>
 
     <script>
-        // Datos estructurados exactamente a partir del itinerario de 13 días
+        // Helper para construir URLs de Google Maps
+        const gMaps = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+
+        // Base de datos de Hoteles por zona (~$80.000 - $100.000 COP / Q175 - Q220 GTQ por noche)
+        const hotelsByZone = {
+            lanquin: {
+                zoneTitle: "Lanquín / Semuc Champey (Noches 1 y 2 · 02–04 Dic)",
+                subtitle: "Eco-lodges y hoteles cerca del río Lanquín y acceso a Semuc Champey",
+                hotels: [
+                    {
+                        name: "Nawal Hotel & Restaurante",
+                        priceGTQ: "Q195 / noche",
+                        priceCOP: "~$89.000 COP",
+                        rating: "8.1 Booking",
+                        note: "A 3 km de Semuc Champey, vista a la montaña, restaurante y gestión directa de tour y shuttles.",
+                        mapQuery: "Nawal Hotel Lanquin Alta Verapaz Guatemala"
+                    },
+                    {
+                        name: "Utopia Eco Hotel",
+                        priceGTQ: "Q215 / noche",
+                        priceCOP: "~$98.500 COP",
+                        rating: "8.9 Booking",
+                        note: "Frente al río Lanquín en medio de la selva, hamacas, comida casera y regreso en tubing directo.",
+                        mapQuery: "Utopia Eco Hotel Lanquin Guatemala"
+                    },
+                    {
+                        name: "Pachamaya River Hostel",
+                        priceGTQ: "Q175 / noche",
+                        priceCOP: "~$80.000 COP",
+                        rating: "7.8 Kayak",
+                        note: "Piscina al aire libre, acceso privado al río y habitaciones privadas económicas.",
+                        mapQuery: "Pachamaya River Hostel Lanquin Guatemala"
+                    },
+                    {
+                        name: "Lauris Hotel Lanquín",
+                        priceGTQ: "Q220 / noche",
+                        priceCOP: "~$100.000 COP",
+                        rating: "8.2 Booking",
+                        note: "Ubicación céntrica en Lanquín, ideal para tomar los shuttles de las 08:00 AM sin traslados extra.",
+                        mapQuery: "Lauris Hotel Lanquin Guatemala"
+                    }
+                ]
+            },
+            antigua: {
+                zoneTitle: "Antigua Guatemala (Noches 3, 9, 10, 11 y 12)",
+                subtitle: "Hoteles boutique económicos y posadas coloniales céntricas",
+                hotels: [
+                    {
+                        name: "Neizan Hotel Antigua",
+                        priceGTQ: "Q180 / noche",
+                        priceCOP: "~$82.000 COP",
+                        rating: "8.5 Kayak",
+                        note: "Excelente relación calidad-precio, habitaciones privadas tranquilas a pocas cuadras del centro.",
+                        mapQuery: "Neizan Hotel Antigua Guatemala"
+                    },
+                    {
+                        name: "Casa de la Torre",
+                        priceGTQ: "Q215 / noche",
+                        priceCOP: "~$98.500 COP",
+                        rating: "8.6 Kayak",
+                        note: "Arquitectura colonial acogedora, terraza con vista a los volcanes y Wi-Fi estable.",
+                        mapQuery: "Casa de la Torre Antigua Guatemala"
+                    },
+                    {
+                        name: "Adra Hostel (Habitaciones Privadas)",
+                        priceGTQ: "Q210 / noche",
+                        priceCOP: "~$96.000 COP",
+                        rating: "8.8 Booking",
+                        note: "4a Calle Oriente #15. Incluye desayuno, patio colonial hermoso y restaurante propio.",
+                        mapQuery: "Adra Hostel 4a Calle Oriente 15 Antigua Guatemala"
+                    },
+                    {
+                        name: "Hotel Posada San Vicente",
+                        priceGTQ: "Q220 / noche",
+                        priceCOP: "~$100.000 COP",
+                        rating: "8.0 Kayak",
+                        note: "Ubicación céntrica, recepción 24h ideal para el check-out de madrugada rumbo al aeropuerto.",
+                        mapQuery: "Hotel Posada San Vicente Antigua Guatemala"
+                    }
+                ]
+            },
+            atitlan: {
+                zoneTitle: "Lago Atitlán - Panajachel (Noches 5, 6, 7 y 8 · 06–10 Dic)",
+                subtitle: "Base estratégica junto a Calle Santander y los muelles de lanchas",
+                hotels: [
+                    {
+                        name: "Hospedaje El Viajero",
+                        priceGTQ: "Q210 / noche",
+                        priceCOP: "~$96.000 COP",
+                        rating: "8.4 Booking",
+                        note: "Estilo rústico con jardín a pocos metros del embarcadero y restaurantes de Panajachel.",
+                        mapQuery: "Hospedaje El Viajero Panajachel Guatemala"
+                    },
+                    {
+                        name: "Hostal The Campanario",
+                        priceGTQ: "Q185 / noche",
+                        priceCOP: "~$85.000 COP",
+                        rating: "8.6 Booking",
+                        note: "A pasos de Calle Santander, terraza panorámica, ambiente tranquilo y excelente limpieza.",
+                        mapQuery: "Hostal The Campanario Panajachel Guatemala"
+                    },
+                    {
+                        name: "Casa de Alondras",
+                        priceGTQ: "Q195 / noche",
+                        priceCOP: "~$89.000 COP",
+                        rating: "8.8 Booking",
+                        note: "Vistas a las montañas del lago, jardín tranquilo y desayuno muy bien valorado.",
+                        mapQuery: "Casa de Alondras Panajachel Guatemala"
+                    },
+                    {
+                        name: "Hotel-Villas Jabel Tinamit",
+                        priceGTQ: "Q220 / noche",
+                        priceCOP: "~$100.000 COP",
+                        rating: "8.5 Booking",
+                        note: "Jardines amplios, habitaciones cómodas y cercanía a salida de tours a Nariz del Indio.",
+                        mapQuery: "Hotel Villas Jabel Tinamit Panajachel Guatemala"
+                    }
+                ]
+            },
+            acatenango: {
+                zoneTitle: "Campamento Base Volcán Acatenango (Noche 4 · 05 Dic)",
+                subtitle: "Incluido dentro del paquete de agencia 2D/1N (Cabañas de montaña / Carpas térmicas)",
+                hotels: [
+                    {
+                        name: "Campamento Cyman Travel / Wicho & Charlie's",
+                        priceGTQ: "Incluido en Tour",
+                        priceCOP: "Paquete 2D/1N",
+                        rating: "4.9 ★",
+                        note: "Cabañas rústicas de madera o tiendas de alta montaña a 3,600 msnm con vista directa al Volcán de Fuego.",
+                        mapQuery: "Campamento Base Volcan Acatenango Guatemala"
+                    }
+                ]
+            }
+        };
+
         const phasesData = [
             {
                 id: 1,
@@ -386,16 +712,50 @@
                 phase: 1,
                 title: "Llegada y traslado a Lanquín",
                 location: "Ciudad de Guatemala → Lanquín, Alta Verapaz",
+                overnight: "Lanquín (Alta Verapaz)",
+                hotelZone: "lanquin",
                 description: "Llegada a Ciudad de Guatemala a mediodía y traslado directo por carretera hacia Lanquín.",
                 icons: ["fa-plane-arrival", "fa-van-shuttle", "fa-location-dot"],
                 schedule: [
-                    { time: "Mediodía", activity: "Aterrizaje en Aeropuerto Internacional La Aurora (GUA), migración y cambio de divisas." },
-                    { time: "Tarde", activity: "Salida en shuttle turístico o transporte privado rumbo a las Verapaces." },
-                    { time: "Noche", activity: "Llegada a Lanquín, check-in en eco-lodge y descanso para la aventura." }
+                    {
+                        time: "12:00 PM",
+                        title: "Aterrizaje en Aeropuerto Internacional La Aurora (GUA)",
+                        activity: "Migración, retiro de equipaje, cambio de divisas en el hall principal y compra de SIM local (Claro o Tigo).",
+                        placeName: "Aeropuerto Internacional La Aurora",
+                        mapQuery: "Aeropuerto Internacional La Aurora Ciudad de Guatemala"
+                    },
+                    {
+                        time: "01:30 PM",
+                        title: "Almuerzo rápido y traslado al punto de salida",
+                        activity: "Desplazamiento en Uber/taxi hacia Terminal Monja Blanca (Zona 1) o punto de encuentro de shuttle.",
+                        placeName: "Terminal Buses Monja Blanca Zona 1",
+                        mapQuery: "Terminal Monja Blanca 8a Avenida 15-16 Zona 1 Guatemala"
+                    },
+                    {
+                        time: "02:30 PM",
+                        title: "Ruta terrestre hacia Alta Verapaz (Cobán → Lanquín)",
+                        activity: "Trayecto panorámico por la Carretera al Atlántico y Sierra de las Minas (aprox. 7 a 8 horas en total).",
+                        placeName: "San Agustín Lanquín",
+                        mapQuery: "San Agustin Lanquin Alta Verapaz Guatemala"
+                    },
+                    {
+                        time: "09:30 PM",
+                        title: "Llegada a Lanquín y Check-in",
+                        activity: "Recepción en el parque de Lanquín (pick-up 4x4 del hotel si te hospedas cerca del río) y descanso.",
+                        placeName: "Parque Central de Lanquín",
+                        mapQuery: "Parque Central San Agustin Lanquin Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Cómo llegar desde Ciudad de Guatemala a Lanquín",
+                    items: [
+                        "<strong>Opción Bus Público (Si llegas al mediodía):</strong> Toma un Uber (15 min, ~Q35) desde el Aeropuerto GUA hasta <em>Transportes Monja Blanca</em> (8a Avenida 15-16, Zona 1). Hay buses Pullman hacia Cobán cada hora hasta las 17:00 (~4.5 h, Q100). En Cobán tomas microbús o taxi compartido a Lanquín (~2 h, Q40).",
+                        "<strong>Opción Shuttle Turístico:</strong> Si tu vuelo aterriza antes de las 9:00 AM puedes tomar el shuttle de las 09:40 AM (<em>Atitrans</em> +502 3465-2828 / <em>Adrenalina Tours</em> +502 5308-5106, US$45), o bien el shuttle nocturno de las 23:50 PM desde McDonald's Utatlán."
+                    ]
+                },
                 tips: [
-                    "El trayecto por carretera dura entre 7 y 8 horas; lleva snacks, agua y ropa cómoda.",
-                    "Ten efectivo en Quetzales, ya que en Lanquín hay pocos cajeros automáticos y suelen quedarse sin efectivo."
+                    "Lleva efectivo en Quetzales (mínimo Q600 por persona) desde Ciudad de Guatemala; en Lanquín hay muy pocos cajeros.",
+                    "Avisa por WhatsApp a tu hotel en Lanquín tu hora estimada de llegada para que coordinen tu traslado."
                 ],
                 mapQuery: "Lanquin, Alta Verapaz, Guatemala"
             },
@@ -405,17 +765,57 @@
                 phase: 1,
                 title: "Semuc Champey y Cuevas de K'anba",
                 location: "Parque Nacional Semuc Champey, Lanquín",
+                overnight: "Lanquín (Alta Verapaz)",
+                hotelZone: "lanquin",
                 description: "Día completo en Semuc Champey (mirador, pozas turquesas, cuevas con antorchas y tubing).",
                 icons: ["fa-camera", "fa-water", "fa-fire"],
                 schedule: [
-                    { time: "08:30 AM", activity: "Traslado en pick-up 4x4 desde Lanquín hasta la entrada del parque." },
-                    { time: "09:30 AM", activity: "Recorrido guiado por las Cuevas de K'anba iluminados con velas y descenso en tubing por el río Cahabón." },
-                    { time: "12:30 PM", activity: "Almuerzo local cerca de la entrada del parque." },
-                    { time: "02:00 PM", activity: "Subida al Mirador El mirador (vista panorámica) y baño relajante en las pozas escalonadas color turquesa." }
+                    {
+                        time: "08:00 AM",
+                        title: "Desayuno y abordaje de Pick-up 4x4",
+                        activity: "Salida desde el parque central de Lanquín o desde tu eco-lodge en vehículo 4x4 por camino de montaña (45 min, Q40).",
+                        placeName: "Estación Pick-ups 4x4 Lanquín",
+                        mapQuery: "Parque Central San Agustin Lanquin Guatemala"
+                    },
+                    {
+                        time: "09:15 AM",
+                        title: "Exploración Cuevas de K'anba con velas",
+                        activity: "Recorrido guiado nadando y escalando cascadas subterráneas iluminados únicamente con velas (Entrada ~Q60).",
+                        placeName: "Cuevas de K'anba Semuc Champey",
+                        mapQuery: "Cuevas de Kanba Lanquin Guatemala"
+                    },
+                    {
+                        time: "11:30 AM",
+                        title: "Tubing por el Río Cahabón",
+                        activity: "Descenso relajante en neumáticos flotantes por las aguas cristalinas del río Cahabón.",
+                        placeName: "Río Cahabón Lanquín",
+                        mapQuery: "Rio Cahabon Lanquin Guatemala"
+                    },
+                    {
+                        time: "01:00 PM",
+                        title: "Almuerzo típico junto a la entrada del parque",
+                        activity: "Comida buffet o platos locales (Kak'ik, pollo asado, tortillas recién hechas) frente al puente.",
+                        placeName: "Entrada Parque Nacional Semuc Champey",
+                        mapQuery: "Parque Nacional Semuc Champey Guatemala"
+                    },
+                    {
+                        time: "02:00 PM",
+                        title: "Ascenso al Mirador y baño en Pozas Turquesas",
+                        activity: "Caminata de 35 min al Mirador para la foto panorámica y descenso a nadar en las pozas naturales hasta las 04:30 PM.",
+                        placeName: "Mirador Semuc Champey",
+                        mapQuery: "Mirador Semuc Champey Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Transporte local y entradas en Semuc Champey",
+                    items: [
+                        "<strong>Pick-up 4x4 obligatorio:</strong> Salen cada 30 min frente al Parque de Lanquín (Q40 ida / Q40 regreso). Ningún auto convencional logra bajar el tramo final.",
+                        "<strong>Entradas Parque:</strong> Extranjeros Q50 entrada al monumento natural Semuc Champey + Q60 tour Cuevas K'anba (pago solo en efectivo en taquilla)."
+                    ]
+                },
                 tips: [
-                    "Usa zapatos acuáticos o sandalias con buen agarre (el suelo de piedra caliza y las cuevas son resbaladizos).",
-                    "Lleva bolsa seca (dry bag) para proteger tu teléfono y cámara."
+                    "Zapatos acuáticos o sandalias con correa son indispensables para caminar dentro de las cuevas y sobre la roca caliza.",
+                    "Reserva esta misma tarde en tu hotel el shuttle de mañana 08:00 AM hacia Antigua Guatemala."
                 ],
                 mapQuery: "Semuc Champey, Guatemala"
             },
@@ -425,16 +825,50 @@
                 phase: 1,
                 title: "Ruta hacia Antigua Guatemala",
                 location: "Lanquín → Antigua Guatemala",
+                overnight: "Antigua Guatemala",
+                hotelZone: "antigua",
                 description: "Traslado por carretera desde Lanquín hacia Antigua Guatemala y tarde de descanso.",
                 icons: ["fa-van-shuttle", "fa-bed", "fa-mug-hot"],
                 schedule: [
-                    { time: "08:00 AM", activity: "Salida temprana desde Lanquín cruzando paisajes montañosos hacia el altiplano central." },
-                    { time: "04:30 PM", activity: "Llegada a Antigua Guatemala y registro en el alojamiento." },
-                    { time: "07:00 PM", activity: "Caminata ligera por el Parque Central, cena tranquila y preparación de mochila para el volcán." }
+                    {
+                        time: "07:00 AM",
+                        title: "Traslado de salida hacia punto de shuttle en Lanquín",
+                        activity: "Check-out y encuentro junto al Hotel El Recreo / Gasolinera Puma de Lanquín.",
+                        placeName: "Hotel El Recreo Lanquín (Punto Shuttle)",
+                        mapQuery: "Hotel El Recreo Lanquin Guatemala"
+                    },
+                    {
+                        time: "08:00 AM",
+                        title: "Shuttle turístico directo Lanquín → Antigua Guatemala",
+                        activity: "Viaje por carretera cruzando Cobán, el corredor biológico del Quetzal y Ciudad de Guatemala (8 a 9 horas con paradas).",
+                        placeName: "Ruta Lanquín a Antigua Guatemala",
+                        mapQuery: "Antigua Guatemala"
+                    },
+                    {
+                        time: "05:00 PM",
+                        title: "Llegada a Antigua Guatemala y Check-in",
+                        activity: "Instalación en el hotel, ducha caliente y caminata suave por las calles empedradas.",
+                        placeName: "Parque Central Antigua Guatemala",
+                        mapQuery: "Parque Central Antigua Guatemala"
+                    },
+                    {
+                        time: "07:30 PM",
+                        title: "Cena ligera y preparación de mochila Volcán",
+                        activity: "Cena en restaurante local (ej. <em>Rincón Típico</em> o <em>La Fonda de la Calle Real</em>) y descanso temprano.",
+                        placeName: "La Fonda de la Calle Real Antigua",
+                        mapQuery: "La Fonda de la Calle Real Antigua Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Contacto Shuttle Lanquín → Antigua Guatemala",
+                    items: [
+                        "<strong>Empresas:</strong> <em>Atitrans</em> (WhatsApp +502 3465-2828) o <em>Adrenalina Tours</em> (+502 5308-5106). Salida única diaria: <strong>08:00 AM</strong>. Tarifa: US$40 – $45 p/p (~Q315–Q350).",
+                        "<strong>Punto de abordaje:</strong> Estación junto al Hotel El Recreo en Lanquín (si te hospedas en Greengo's o Utopia, el hostal te sube en 4x4 a las 07:00 AM)."
+                    ]
+                },
                 tips: [
-                    "Deja el equipaje grande guardado en tu hotel de Antigua; para el volcán mañana solo llevarás una mochila de ataque.",
-                    "Hidrátate muy bien durante todo el día para ayudar a la aclimatación."
+                    "Deja tu maleta principal en custodia gratuita en tu hotel de Antigua; mañana solo subirás con mochila de 25-35L.",
+                    "Evita comidas pesadas o alcohol esta noche para prevenir el mal de altura en Acatenango."
                 ],
                 mapQuery: "Antigua Guatemala"
             },
@@ -443,18 +877,51 @@
                 date: "SÁB 05 DIC",
                 phase: 2,
                 title: "Ascenso al Volcán Acatenango",
-                location: "La Soledad → Campamento Base Acatenango",
+                location: "Antigua → La Soledad → Campamento Base Acatenango",
+                overnight: "Campamento Base Acatenango (3,600 msnm)",
+                hotelZone: "acatenango",
                 description: "Ascenso al Volcán Acatenango y noche en el campamento base observando el Volcán de Fuego.",
                 icons: ["fa-person-hiking", "fa-campground", "fa-volcano"],
                 schedule: [
-                    { time: "07:30 AM", activity: "Revisión de equipo térmico con la agencia en Antigua y traslado al inicio del sendero en La Soledad." },
-                    { time: "09:30 AM", activity: "Inicio de caminata de ascenso (4 a 5 horas aprox.) atravesando distintos microclimas." },
-                    { time: "03:00 PM", activity: "Llegada al campamento base (~3,600 msnm) frente al imponente Volcán de Fuego." },
-                    { time: "Noche", activity: "Cena caliente, fogata y espectáculo nocturno de erupciones incandescentes del Volcán de Fuego." }
+                    {
+                        time: "07:30 AM",
+                        title: "Recogida en hotel y briefing en agencia",
+                        activity: "Entrega de equipo térmico (chaqueta, gorro, guantes), box lunch y traslado en microbús hacia Aldea La Soledad (1 hora).",
+                        placeName: "Agencia Cyman Travel / Wicho & Charlie's Antigua",
+                        mapQuery: "Cyman Travel Antigua Guatemala"
+                    },
+                    {
+                        time: "09:30 AM",
+                        title: "Inicio de ascenso desde Aldea La Soledad (2,400 msnm)",
+                        activity: "Caminata de 4 a 5 horas atravesando campos agrícolas, bosque nuboso y bosque alpino con paradas de hidratación.",
+                        placeName: "Inicio Sendero Volcán Acatenango - La Soledad",
+                        mapQuery: "La Soledad Acatenango Guatemala"
+                    },
+                    {
+                        time: "02:30 PM",
+                        title: "Llegada al Campamento Base (3,600 msnm)",
+                        activity: "Asignación de cabaña o carpa térmica con vista frontal privilegiada al cráter activo del Volcán de Fuego.",
+                        placeName: "Campamento Base Volcán Acatenango",
+                        mapQuery: "Volcan Acatenango Guatemala"
+                    },
+                    {
+                        time: "06:30 PM",
+                        title: "Cena caliente, fogata y espectáculo de erupciones",
+                        activity: "Observación nocturna de las explosiones incandescentes del Volcán de Fuego bajo un cielo estrellado.",
+                        placeName: "Mirador Volcán de Fuego desde Acatenango",
+                        mapQuery: "Volcan de Fuego Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Agencia Recomendada para Volcán Acatenango",
+                    items: [
+                        "<strong>Cyman Travel:</strong> WhatsApp <span class='font-mono font-bold'>+502 3468-0911</span> | Correo: reservaciones@cymantravel.com. Incluye transporte, guías, 3 comidas, cabaña/carpa y sleeping bag de alta montaña.",
+                        "<strong>Alternativas verificadas:</strong> <em>Wicho & Charlie's</em> (cabañas de madera y equipo térmico gratuito) o <em>Marvelus Travel</em>. Entrada municipal al parque: Q100 p/p en efectivo."
+                    ]
+                },
                 tips: [
-                    "En diciembre la temperatura nocturna baja de 0°C: lleva sistema de capas, gorro, guantes y cortavientos.",
-                    "Camina a paso lento y constante; considera alquilar bastones de trekking."
+                    "Carga mínimo 3.5 litros de agua por persona desde Antigua y snacks energéticos (chocolates, nueces, electrolitos).",
+                    "Alquila bastones de trekking en la entrada de La Soledad (Q10–Q20); protegen muchísimo las rodillas."
                 ],
                 mapQuery: "Volcan Acatenango, Guatemala"
             },
@@ -463,37 +930,117 @@
                 date: "DOM 06 DIC",
                 phase: 2,
                 title: "Cumbre al amanecer y traslado a Atitlán",
-                location: "Cumbre Acatenango → Antigua → Lago Atitlán",
+                location: "Cumbre Acatenango → Antigua → Panajachel (Lago Atitlán)",
+                overnight: "Panajachel, Lago Atitlán",
+                hotelZone: "atitlan",
                 description: "Cumbre al amanecer, descenso a Antigua y traslado por la tarde al Lago Atitlán.",
                 icons: ["fa-sun", "fa-van-shuttle", "fa-water"],
                 schedule: [
-                    { time: "04:00 AM", activity: "Ataque final a la cumbre (3,976 msnm) para ver el amanecer sobre el mar de nubes y la cadena volcánica." },
-                    { time: "07:30 AM", activity: "Desayuno en campamento y descenso hacia La Soledad." },
-                    { time: "12:00 PM", activity: "Regreso a Antigua Guatemala, ducha y almuerzo recuperador." },
-                    { time: "04:00 PM", activity: "Traslado terrestre hacia Panajachel / Lago Atitlán." }
+                    {
+                        time: "04:00 AM",
+                        title: "Ascenso final a la Cumbre (3,976 msnm)",
+                        activity: "Caminata de 45–60 min con linterna frontal hasta el cráter de Acatenango para presenciar el amanecer sobre los volcanes.",
+                        placeName: "Cumbre Volcán Acatenango (3,976 m)",
+                        mapQuery: "Volcan Acatenango Summit Guatemala"
+                    },
+                    {
+                        time: "07:30 AM",
+                        title: "Desayuno en campamento e inicio de descenso",
+                        activity: "Bajada por el sendero hasta La Soledad (aprox. 2.5 a 3 horas).",
+                        placeName: "La Soledad Acatenango",
+                        mapQuery: "La Soledad Acatenango Guatemala"
+                    },
+                    {
+                        time: "12:00 PM",
+                        title: "Regreso a Antigua, ducha y almuerzo",
+                        activity: "Recogida de equipaje en el hotel de Antigua y almuerzo reconfortante antes de seguir ruta.",
+                        placeName: "Antigua Guatemala",
+                        mapQuery: "Antigua Guatemala"
+                    },
+                    {
+                        time: "04:00 PM",
+                        title: "Shuttle Antigua Guatemala → Panajachel (Lago Atitlán)",
+                        activity: "Traslado terrestre de 2.5 horas hasta Panajachel, puerta de entrada al Lago Atitlán.",
+                        placeName: "Calle Santander, Panajachel",
+                        mapQuery: "Calle Santander Panajachel Guatemala"
+                    },
+                    {
+                        time: "06:45 PM",
+                        title: "Check-in en Panajachel y paseo nocturno",
+                        activity: "Instalación en hotel y cena relajada frente al lago (ej. <em>Atitlán Rest y Café</em> o <em>Restaurante Hana</em>).",
+                        placeName: "Atitlán Rest y Café Panajachel",
+                        mapQuery: "Atitlan Rest y Cafe Panajachel Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Contacto Shuttle Antigua → Lago Atitlán (Panajachel)",
+                    items: [
+                        "<strong>Operador:</strong> <em>ATITRANS</em> (WhatsApp 24/7: <span class='font-mono font-bold'>+502 3465-2828</span> | Tel. Panajachel: +502 7762-0146).",
+                        "<strong>Horario ideal:</strong> Salida de las <strong>04:00 PM</strong> desde tu hotel en Antigua (también hay salidas a las 08:00 AM y 12:30 PM). Costo: US$18–$20 p/p."
+                    ]
+                },
                 tips: [
-                    "Ten a mano una linterna frontal para el tramo de madrugada hacia la cumbre.",
-                    "Coordina previamente el horario del último bote público (lancha) en Atitlán si te hospedas fuera de Panajachel."
+                    "Si decides hospedarte en otro pueblo del lago (como San Pedro o San Marcos), recuerda que las lanchas públicas dejan de operar hacia las 5:30 PM; por eso dormir en Panajachel hoy es la opción más práctica."
                 ],
-                mapQuery: "Lago de Atitlan, Guatemala"
+                mapQuery: "Panajachel, Lago de Atitlan, Guatemala"
             },
             {
                 day: 6,
                 date: "LUN 07 DIC",
                 phase: 3,
                 title: "San Juan y San Marcos La Laguna",
-                location: "San Juan La Laguna y San Marcos La Laguna",
+                location: "Panajachel → San Juan La Laguna → San Marcos La Laguna",
+                overnight: "Panajachel, Lago Atitlán",
+                hotelZone: "atitlan",
                 description: "Visita a San Juan La Laguna (arte y tejidos) y San Marcos La Laguna.",
                 icons: ["fa-camera", "fa-palette", "fa-spa"],
                 schedule: [
-                    { time: "09:00 AM", activity: "Lancha hacia San Juan La Laguna. Recorrido por cooperativas de mujeres tejedoras (tintes naturales) y calle de los murales." },
-                    { time: "12:30 PM", activity: "Almuerzo típico y degustación de café o cacao artesanal en San Juan." },
-                    { time: "02:30 PM", activity: "Lancha a San Marcos La Laguna: caminata por sus senderos bohemios y visita a la Reserva Natural Cerro Tzankujil." }
+                    {
+                        time: "08:30 AM",
+                        title: "Lancha pública desde Muelle Tzanjuyú hacia San Juan",
+                        activity: "Navegación de 30 minutos cruzando el lago con vistas a los volcanes San Pedro, Tolimán y Atitlán (Q25).",
+                        placeName: "Embarcadero Tzanjuyú Panajachel",
+                        mapQuery: "Embarcadero Tzanjuyu Panajachel Guatemala"
+                    },
+                    {
+                        time: "09:15 AM",
+                        title: "Cooperativas de Tejidos, Murales y Mirador Kaqasiiwaan",
+                        activity: "Recorrido por la Calle de las Sombrillas, demostración de tintes naturales mayas y subida al colorido Mirador Kaqasiiwaan.",
+                        placeName: "Mirador Kaqasiiwaan, San Juan La Laguna",
+                        mapQuery: "Mirador Kaqasiiwaan San Juan La Laguna Guatemala"
+                    },
+                    {
+                        time: "12:30 PM",
+                        title: "Almuerzo con vista al lago en San Juan",
+                        activity: "Recomendados: <em>Restaurante Alma de Colores</em> (empresa social) o <em>La Farfalla</em>.",
+                        placeName: "Alma de Colores San Juan La Laguna",
+                        mapQuery: "Alma de Colores San Juan La Laguna Guatemala"
+                    },
+                    {
+                        time: "02:00 PM",
+                        title: "Lancha a San Marcos La Laguna y Reserva Cerro Tzankujil",
+                        activity: "Caminata por sus callejones holísticos y baño en la Reserva Natural Cerro Tzankujil (famoso trampolín de madera sobre el lago).",
+                        placeName: "Reserva Natural Cerro Tzankujil, San Marcos",
+                        mapQuery: "Reserva Natural Cerro Tzankujil San Marcos La Laguna Guatemala"
+                    },
+                    {
+                        time: "04:45 PM",
+                        title: "Lancha de regreso a Panajachel",
+                        activity: "Retorno antes de las 5:00 PM para disfrutar el atardecer en el embarcadero de Panajachel.",
+                        placeName: "Muelle Público Panajachel",
+                        mapQuery: "Muelle Panajachel Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Movilidad en Lanchas Públicas",
+                    items: [
+                        "<strong>Punto de salida:</strong> Muelle Tzanjuyú en Panajachel. Pide lancha hacia San Juan La Laguna (Q25).",
+                        "<strong>Tramo San Juan → San Marcos:</strong> Toma cualquier lancha que vaya rumbo a Panajachel y pide bajar en San Marcos (10 min, Q10–Q15)."
+                    ]
+                },
                 tips: [
-                    "En la Reserva Cerro Tzankujil puedes nadar en aguas cristalinas o saltar desde su famoso trampolín de madera.",
-                    "Pide permiso antes de fotografiar directamente a los pobladores locales."
+                    "Lleva traje de baño puesto debajo de la ropa para disfrutar las aguas limpias de Cerro Tzankujil en San Marcos (entrada Q15).",
+                    "Lleva billetes pequeños (Q5, Q10, Q20) para pagar las lanchas."
                 ],
                 mapQuery: "San Juan La Laguna, Guatemala"
             },
@@ -502,17 +1049,58 @@
                 date: "MAR 08 DIC",
                 phase: 3,
                 title: "Santiago Atitlán y San Pedro La Laguna",
-                location: "Santiago Atitlán y San Pedro La Laguna",
+                location: "Panajachel → Santiago Atitlán → San Pedro La Laguna",
+                overnight: "Panajachel, Lago Atitlán",
+                hotelZone: "atitlan",
                 description: "Visita a Santiago Atitlán (cultura y Maximón) y San Pedro La Laguna.",
                 icons: ["fa-ferry", "fa-place-of-worship", "fa-camera"],
                 schedule: [
-                    { time: "09:00 AM", activity: "Navegación hacia Santiago Atitlán, hogar de la cultura Tz'utujil." },
-                    { time: "10:00 AM", activity: "Tour en tuk-tuk para conocer la iglesia colonial, el mercado local y la cofradía de Maximón." },
-                    { time: "01:30 PM", activity: "Traslado en lancha a San Pedro La Laguna, almuerzo frente al lago y paseo por sus cafés y miradores." }
+                    {
+                        time: "08:30 AM",
+                        title: "Lancha hacia Santiago Atitlán desde Muelle Playa Pública",
+                        activity: "Cruce del brazo sur del lago hasta la capital de la cultura Tz'utujil (30 min, Q25).",
+                        placeName: "Muelle Santiago Atitlán (Playa Pública Pana)",
+                        mapQuery: "Muelle Publico Panajachel Santiago Atitlan"
+                    },
+                    {
+                        time: "09:15 AM",
+                        title: "Tour cultural en Tuk-Tuk y Cofradía de Maximón",
+                        activity: "Visita a la Iglesia Parroquial Santiago Apóstol (siglo XVI), mercado artesanal y casa de Maximón (deidad sincrética maya-católica).",
+                        placeName: "Parroquia Santiago Apóstol, Santiago Atitlán",
+                        mapQuery: "Iglesia Santiago Apostol Santiago Atitlan Guatemala"
+                    },
+                    {
+                        time: "12:30 PM",
+                        title: "Lancha directa Santiago Atitlán → San Pedro La Laguna",
+                        activity: "Traslado lacustre de 20 minutos hacia las faldas del Volcán San Pedro (Q20).",
+                        placeName: "Muelle de San Pedro La Laguna",
+                        mapQuery: "Muelle San Pedro La Laguna Guatemala"
+                    },
+                    {
+                        time: "01:15 PM",
+                        title: "Almuerzo frente al lago y recorrido por San Pedro",
+                        activity: "Almuerzo en terraza (ej. <em>Idea Connection</em> o <em>Sababa Restaurant</em>) y paseo por su zona bohemia y cafés.",
+                        placeName: "Sababa Restaurant San Pedro La Laguna",
+                        mapQuery: "Sababa Restaurant San Pedro La Laguna Guatemala"
+                    },
+                    {
+                        time: "04:30 PM",
+                        title: "Regreso en lancha a Panajachel",
+                        activity: "Últimas lanchas vespertinas de retorno hacia el muelle Tzanjuyú.",
+                        placeName: "Embarcadero Tzanjuyú Panajachel",
+                        mapQuery: "Embarcadero Tzanjuyu Panajachel Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Conexión lacustre Santiago ↔ San Pedro",
+                    items: [
+                        "<strong>Ojo al muelle en Panajachel:</strong> Las lanchas a Santiago Atitlán salen desde el <em>Muelle de la Playa Pública</em> (al final de Calle Rancho Grande), distinto al muelle de San Pedro.",
+                        "En Santiago Atitlán, los guías locales en tuk-tuk cobran ~Q50 por llevarte a la cofradía de Maximón (que cambia de casa cada año) y puntos históricos."
+                    ]
+                },
                 tips: [
-                    "Si visitas la casa de Maximón, se acostumbra dar una pequeña colaboración voluntaria o llevar una ofrenda.",
-                    "Las aguas del lago suelen picarse un poco después de las 2:00 PM por el viento Xocomil; planifica traslados largos en la mañana."
+                    "Por la tarde suele soplar el viento Xocomil que agita el lago; realiza el cruce largo a Santiago temprano en la mañana.",
+                    "Pregunta el precio antes de abordar los tuk-tuks."
                 ],
                 mapQuery: "Santiago Atitlan, Guatemala"
             },
@@ -522,16 +1110,50 @@
                 phase: 3,
                 title: "Panajachel y Santa Catarina Palopó",
                 location: "Panajachel y Santa Catarina Palopó",
+                overnight: "Panajachel, Lago Atitlán",
+                hotelZone: "atitlan",
                 description: "Recorrido por Panajachel y el pintoresco pueblo de Santa Catarina Palopó.",
                 icons: ["fa-camera", "fa-paintbrush", "fa-shop"],
                 schedule: [
-                    { time: "09:30 AM", activity: "Recorrido por la Calle Santander en Panajachel y vistas panorámicas desde el muelle público." },
-                    { time: "12:00 PM", activity: "Traslado corto en pick-up o tuk-tuk hacia Santa Catarina Palopó." },
-                    { time: "01:30 PM", activity: "Paseo por las casas pintadas con diseños geométricos inspirados en los huipiles tradicionales y visita al centro cultural." }
+                    {
+                        time: "09:30 AM",
+                        title: "Reserva Natural Atitlán o Museo Lacustre",
+                        activity: "Caminata por puentes colgantes, mariposario y senderos boscosos en Panajachel.",
+                        placeName: "Reserva Natural Atitlán",
+                        mapQuery: "Reserva Natural Atitlan Panajachel Guatemala"
+                    },
+                    {
+                        time: "12:30 PM",
+                        title: "Almuerzo en Calle Santander",
+                        activity: "Degustación de gastronomía local o internacional en el corazón de Panajachel (ej. <em>Deli Jasmin</em>).",
+                        placeName: "Deli Jasmin Panajachel",
+                        mapQuery: "Deli Jasmin Panajachel Guatemala"
+                    },
+                    {
+                        time: "02:00 PM",
+                        title: "Traslado a Santa Catarina Palopó (15 min)",
+                        activity: "Viaje corto en tuk-tuk o pick-up colectivo por la carretera panorámica bordeando el lago (Q10–Q15).",
+                        placeName: "Santa Catarina Palopó",
+                        mapQuery: "Santa Catarina Palopo Solola Guatemala"
+                    },
+                    {
+                        time: "02:30 PM",
+                        title: "Recorrido por las Casas Pintadas y Centro Cultural",
+                        activity: "Fotografía entre fachadas pintadas con patrones de los huipiles tradicionales Kakchiquel y vistas al atardecer.",
+                        placeName: "Parque Central Santa Catarina Palopó",
+                        mapQuery: "Parque Central Santa Catarina Palopo Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Transporte local Panajachel ↔ Santa Catarina Palopó",
+                    items: [
+                        "<strong>Pick-ups colectivos:</strong> Salen cada 15 min frente a la Despensa Familiar / Calle Principal de Panajachel (Q5 p/p) o en tuk-tuk privado (Q20–Q25).",
+                        "<strong>Reserva hoy:</strong> Confirma en tu hotel o agencia local el tour de madrugada de mañana a la Nariz del Indio (~Q100–Q150 con transporte y guía)."
+                    ]
+                },
                 tips: [
-                    "Santa Catarina Palopó ofrece uno de los mejores ángulos fotográficos de los tres volcanes del lago al atardecer.",
-                    "Alistarse temprano para dormir bien, ya que mañana toca madrugar."
+                    "Visita el Mirador de Santa Catarina Palopó alrededor de las 4:30 PM para ver la luz dorada sobre los volcanes.",
+                    "Acuéstate temprano hoy: mañana sales a las 04:00 AM."
                 ],
                 mapQuery: "Santa Catarina Palopo, Guatemala"
             },
@@ -539,19 +1161,52 @@
                 day: 9,
                 date: "JUE 10 DIC",
                 phase: 3,
-                title: "Amanecer en Nariz del Indio y retorno",
-                location: "Mirador Rostro Maya → Lago Atitlán → Antigua",
+                title: "Amanecer en Nariz del Indio y retorno a Antigua",
+                location: "Mirador Rostro Maya → Panajachel → Antigua Guatemala",
+                overnight: "Antigua Guatemala",
+                hotelZone: "antigua",
                 description: "Caminata al amanecer en la Nariz del Indio, kayak/paddleboard y retorno a Antigua.",
                 icons: ["fa-person-hiking", "fa-water", "fa-van-shuttle"],
                 schedule: [
-                    { time: "04:30 AM", activity: "Salida hacia Santa Clara La Laguna y caminata corta (30-40 min) hacia el Mirador Nariz del Indio (Rostro Maya)." },
-                    { time: "06:00 AM", activity: "Contemplación del amanecer espectacular sobre toda la cuenca del Lago Atitlán." },
-                    { time: "09:30 AM", activity: "Sesión de kayak o paddleboard en las aguas tranquilas de la mañana." },
-                    { time: "04:00 PM", activity: "Shuttle de regreso hacia Antigua Guatemala." }
+                    {
+                        time: "04:00 AM",
+                        title: "Salida en transporte hacia Santa Clara La Laguna",
+                        activity: "Traslado desde Panajachel hasta el punto de inicio del sendero en Santa Clara (45 min).",
+                        placeName: "Santa Clara La Laguna",
+                        mapQuery: "Santa Clara La Laguna Solola Guatemala"
+                    },
+                    {
+                        time: "05:00 AM",
+                        title: "Caminata corta a la Nariz del Indio (Rostro Maya)",
+                        activity: "Ascenso de 30–40 min para ver el amanecer más famoso de Guatemala sobre el Lago Atitlán y sus 3 volcanes.",
+                        placeName: "Mirador Rostro Maya (Nariz del Indio)",
+                        mapQuery: "Mirador Rostro Maya Santa Clara La Laguna Guatemala"
+                    },
+                    {
+                        time: "09:30 AM",
+                        title: "Kayak o Paddleboard en el Lago Atitlán",
+                        activity: "Alquiler de kayak/SUP en la playa pública de Panajachel o Santa Cruz cuando el agua está completamente calma (~Q40/hora).",
+                        placeName: "Playa Pública Panajachel (Alquiler Kayaks)",
+                        mapQuery: "Playa Publica Panajachel Guatemala"
+                    },
+                    {
+                        time: "04:00 PM",
+                        title: "Shuttle de regreso Panajachel → Antigua Guatemala",
+                        activity: "Traslado de retorno (2.5 horas) hacia Antigua Guatemala y check-in en hotel.",
+                        placeName: "Antigua Guatemala",
+                        mapQuery: "Antigua Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Contacto Shuttle de Regreso a Antigua",
+                    items: [
+                        "<strong>Operador:</strong> <em>ATITRANS</em> (Oficina Calle Santander Anexo Hotel Regis, Panajachel | WhatsApp <span class='font-mono font-bold'>+502 3465-2828</span>).",
+                        "<strong>Horarios de retorno:</strong> 09:00 AM, 12:00 PM y <strong>04:00 PM</strong> (US$18–$20 p/p)."
+                    ]
+                },
                 tips: [
-                    "Lleva abrigo ligero para la madrugada en el mirador y traje de baño para el kayak.",
-                    "Reserva el transporte de vuelta a Antigua con antelación."
+                    "Lleva abrigo ligero para las 5:30 AM en la cima de la Nariz del Indio; al bajar a las 8:00 AM ya hará calor.",
+                    "Disfruta tu última mañana en el lago antes de volver a la ciudad colonial."
                 ],
                 mapQuery: "Mirador Rostro Maya, Santa Clara La Laguna, Guatemala"
             },
@@ -559,18 +1214,52 @@
                 day: 10,
                 date: "VIE 11 DIC",
                 phase: 4,
-                title: "Recorrido histórico por Antigua",
+                title: "Recorrido histórico por Antigua Guatemala",
                 location: "Centro Histórico de Antigua Guatemala",
+                overnight: "Antigua Guatemala",
+                hotelZone: "antigua",
                 description: "Recorrido histórico por el centro de Antigua (Arco de Santa Catalina, iglesias y ruinas).",
                 icons: ["fa-camera", "fa-archway", "fa-church"],
                 schedule: [
-                    { time: "09:00 AM", activity: "Foto icónica en el Arco de Santa Catalina con el Volcán de Agua de fondo." },
-                    { time: "10:30 AM", activity: "Visita al Convento de Santa Clara, Iglesia La Merced y ruinas de la Catedral de San José." },
-                    { time: "01:30 PM", activity: "Almuerzo en patio colonial y tarde libre para recorrer galerías y museos del jade." }
+                    {
+                        time: "08:30 AM",
+                        title: "Arco de Santa Catalina e Iglesia La Merced",
+                        activity: "Paseo matutino por la 5a Avenida Norte para fotografiar el Arco con el Volcán de Agua despejado y visitar la fachada barroca de La Merced.",
+                        placeName: "Arco de Santa Catalina",
+                        mapQuery: "Arco de Santa Catalina Antigua Guatemala"
+                    },
+                    {
+                        time: "10:30 AM",
+                        title: "Convento de Santa Clara y Ruinas de la Catedral",
+                        activity: "Recorrido por los claustros coloniales mejor conservados de Antigua (entrada ~Q40).",
+                        placeName: "Convento de Santa Clara Antigua",
+                        mapQuery: "Convento de Santa Clara Antigua Guatemala"
+                    },
+                    {
+                        time: "01:00 PM",
+                        title: "Almuerzo en patio colonial",
+                        activity: "Recomendados: <em>Restaurante Casa Escobar</em>, <em>Angeline</em> o <em>Rincón Típico</em> (menú tradicional económico).",
+                        placeName: "Rincón Típico Antigua Guatemala",
+                        mapQuery: "Rincon Tipico Antigua Guatemala"
+                    },
+                    {
+                        time: "03:30 PM",
+                        title: "Iglesia San Francisco El Grande y Tanque La Unión",
+                        activity: "Visita al santuario del Santo Hermano Pedro, lavado público histórico Tanque La Unión y café de especialidad en <em>Alegría Café</em>.",
+                        placeName: "Tanque La Unión Antigua Guatemala",
+                        mapQuery: "Tanque La Union Antigua Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Movilidad en Antigua Guatemala",
+                    items: [
+                        "Todo el centro histórico es compacto y se recorre 100% a pie.",
+                        "Para distancias periféricas puedes usar Uber o tuk-tuks locales (Q15–Q25 dentro del casco urbano)."
+                    ]
+                },
                 tips: [
-                    "Usa calzado plano y cómodo: todas las calles de Antigua son empedradas.",
-                    "Madruga antes de las 8:00 AM si deseas fotos en el Arco sin multitudes."
+                    "Usa calzado plano con buena suela: las calles empedradas de Antigua son irregulares.",
+                    "A las 8:00 AM el Volcán de Agua suele estar completamente despejado detrás del Arco."
                 ],
                 mapQuery: "Arco de Santa Catalina, Antigua Guatemala"
             },
@@ -580,16 +1269,50 @@
                 phase: 4,
                 title: "Cerro de la Cruz y Tour Cafetalero",
                 location: "Cerro de la Cruz y Finca de Café, Antigua",
+                overnight: "Antigua Guatemala",
+                hotelZone: "antigua",
                 description: "Vistas en el Cerro de la Cruz y tour de finca cafetalera.",
                 icons: ["fa-camera", "fa-mug-saucer", "fa-seedling"],
                 schedule: [
-                    { time: "09:00 AM", activity: "Subida al mirador Cerro de la Cruz para obtener la mejor vista aérea de la traza colonial de Antigua." },
-                    { time: "11:30 AM", activity: "Tour del café en finca local (Finca Filadelfia o De La Gente): proceso del grano a la taza y cata de café de altura." },
-                    { time: "04:00 PM", activity: "Tarde libre en terrazas con vista a los volcanes." }
+                    {
+                        time: "08:30 AM",
+                        title: "Subida al Mirador Cerro de la Cruz",
+                        activity: "Caminata por el sendero escalonado norte para contemplar la vista panorámica de toda Antigua y el Volcán de Agua.",
+                        placeName: "Cerro de la Cruz Antigua Guatemala",
+                        mapQuery: "Cerro de la Cruz Antigua Guatemala"
+                    },
+                    {
+                        time: "11:00 AM",
+                        title: "Tour del Café en Finca Cafetalera (De la semilla a la taza)",
+                        activity: "Visita guiada por cafetales volcánicos, beneficio húmedo, tueste y cata profesional (ej. <em>Finca Filadelfia</em> o <em>Finca La Azotea</em>).",
+                        placeName: "Finca La Azotea / Café de la Finca",
+                        mapQuery: "Finca La Azotea Jocotenango Antigua Guatemala"
+                    },
+                    {
+                        time: "02:00 PM",
+                        title: "Almuerzo y café de especialidad",
+                        activity: "Degustación en <em>Fat Cat Coffee House</em> o <em>El Gran Café</em> en el centro de Antigua.",
+                        placeName: "Fat Cat Coffee House Antigua",
+                        mapQuery: "Fat Cat Coffee House Antigua Guatemala"
+                    },
+                    {
+                        time: "05:00 PM",
+                        title: "Atardecer en terraza panorámica",
+                        activity: "Bebida al atardecer con vista a los tres volcanes en <em>Café Sky</em> o <em>Antigua Brewing Company</em>.",
+                        placeName: "Antigua Brewing Company",
+                        mapQuery: "Antigua Brewing Company Antigua Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Fincas Cafetaleras Recomendadas",
+                    items: [
+                        "<strong>Finca La Azotea (Jocotenango):</strong> A 10 min en Uber del centro de Antigua. Incluye tour del café, museo maya y música tradicional.",
+                        "<strong>Finca Filadelfia / Tour De La Gente:</strong> Experiencias inmersivas con pequeños productores locales."
+                    ]
+                },
                 tips: [
-                    "El café de Antigua tiene denominación de origen; es el mejor recuerdo gastronómico para llevar a casa.",
-                    "Usa el sendero peatonal oficial habilitado para subir al Cerro de la Cruz."
+                    "Compra bolsas de café en grano o molido de Antigua (denominación de origen) directamente en la finca o tostaduría.",
+                    "Sube al Cerro de la Cruz por las gradas peatonales principales en horario diurno."
                 ],
                 mapQuery: "Cerro de la Cruz, Antigua Guatemala"
             },
@@ -598,17 +1321,50 @@
                 date: "DOM 13 DIC",
                 phase: 4,
                 title: "Compras de artesanías y cena de despedida",
-                location: "Mercado de Artesanías, Antigua Guatemala",
+                location: "Mercados de Artesanías, Antigua Guatemala",
+                overnight: "Antigua Guatemala",
+                hotelZone: "antigua",
                 description: "Día de relax, compras de artesanías y cena de despedida.",
                 icons: ["fa-bag-shopping", "fa-utensils", "fa-heart"],
                 schedule: [
-                    { time: "10:00 AM", activity: "Mañana relajada de café, lectura o spa." },
-                    { time: "12:00 PM", activity: "Visita al Mercado de Artesanías El Carmen y Nim Po't para adquirir textiles, cerámica y recuerdos." },
-                    { time: "07:30 PM", activity: "Cena especial de despedida celebrando los 13 días de aventura en Guatemala." }
+                    {
+                        time: "10:00 AM",
+                        title: "Mañana libre de café y descanso",
+                        activity: "Desayuno sin prisa en <em>Café Condesa</em> frente al Parque Central.",
+                        placeName: "Café Condesa Antigua Guatemala",
+                        mapQuery: "Cafe Condesa Antigua Guatemala"
+                    },
+                    {
+                        time: "11:30 AM",
+                        title: "Compras de artesanías y textiles en Nim Po't y El Carmen",
+                        activity: "Recorrido por el mercado textil tradicional <em>Nim Po't</em> (junto al Arco) y el <em>Mercado de Artesanías El Carmen</em>.",
+                        placeName: "Nim Po't Centro de Textiles Tradicionales",
+                        mapQuery: "Nim Pot Antigua Guatemala"
+                    },
+                    {
+                        time: "03:00 PM",
+                        title: "Taller de Chocolate Artesanal (Chocomuseo)",
+                        activity: "Degustación de cacao guatemalteco y tarde libre para empacar equipaje.",
+                        placeName: "ChocoMuseo Antigua Guatemala",
+                        mapQuery: "ChocoMuseo Antigua Guatemala"
+                    },
+                    {
+                        time: "07:30 PM",
+                        title: "Cena de Despedida de Guatemala",
+                        activity: "Cena especial celebrando los 13 días de ruta (ej. <em>Cactus Taco Shop</em>, <em>Fridas</em> o <em>Restaurante Casa Santo Domingo</em>).",
+                        placeName: "Fridas Antigua Guatemala",
+                        mapQuery: "Fridas Antigua Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Confirmación de Traslado de Madrugada (Día 13)",
+                    items: [
+                        "<strong>Shuttle de madrugada al Aeropuerto GUA:</strong> Confirma hoy mismo tu recogida de las <strong>03:00 AM o 04:00 AM</strong> con <em>Atitrans</em> (+502 3465-2828, US$17–$20) o solicita Uber programado."
+                    ]
+                },
                 tips: [
-                    "Deja tu maleta lista antes de dormir, ya que el traslado al aeropuerto es de madrugada.",
-                    "Verifica el peso de tu equipaje si compraste artesanías o bolsas de café."
+                    "En Nim Po't los precios son fijos y justos para los artesanos; en mercados callejeros puedes negociar con respeto.",
+                    "Deja todo empacado esta noche antes de dormir."
                 ],
                 mapQuery: "Nim Pot, Antigua Guatemala"
             },
@@ -618,32 +1374,60 @@
                 phase: 4,
                 title: "Traslado al aeropuerto y vuelo de regreso",
                 location: "Antigua Guatemala → Aeropuerto La Aurora (GUA)",
+                overnight: "Vuelo de regreso a casa",
+                hotelZone: null,
                 description: "Traslado de madrugada al aeropuerto La Aurora para el vuelo de regreso.",
                 icons: ["fa-van-shuttle", "fa-plane-departure", "fa-passport"],
                 schedule: [
-                    { time: "Madrugada", activity: "Recogida puntual en hotel de Antigua hacia Ciudad de Guatemala (aprox. 1h - 1h 30m según tráfico)." },
-                    { time: "Mañana", activity: "Check-in en Aeropuerto Internacional La Aurora, migración y embarque de regreso." }
+                    {
+                        time: "03:30 AM",
+                        title: "Recogida de madrugada en hotel de Antigua",
+                        activity: "Traslado directo por la carretera Interamericana hacia Ciudad de Guatemala (45 a 60 min en horario de madrugada sin tráfico).",
+                        placeName: "Antigua Guatemala",
+                        mapQuery: "Antigua Guatemala"
+                    },
+                    {
+                        time: "04:45 AM",
+                        title: "Llegada a Aeropuerto Internacional La Aurora (GUA)",
+                        activity: "Check-in de aerolínea, despacho de equipaje, control de seguridad y migración de salida.",
+                        placeName: "Aeropuerto Internacional La Aurora",
+                        mapQuery: "Aeropuerto Internacional La Aurora Guatemala"
+                    },
+                    {
+                        time: "Mañana",
+                        title: "Abordaje y vuelo de regreso",
+                        activity: "¡Fin de la expedición de 13 días por Guatemala!",
+                        placeName: "Salas de Embarque GUA",
+                        mapQuery: "Aeropuerto Internacional La Aurora Guatemala"
+                    }
                 ],
+                logistics: {
+                    title: "Opciones de Traslado Antigua → Aeropuerto La Aurora (GUA)",
+                    items: [
+                        "<strong>Shuttle Compartido Madrugada:</strong> Salidas fijas a las <strong>03:00 AM</strong> y <strong>04:00 AM</strong> (US$20 p/p) con <em>Guatemala Transportation</em> / <em>Atitrans</em> (+502 3465-2828).",
+                        "<strong>Uber / Traslado Privado:</strong> Si viajan 2 o más personas, un Uber o taxi privado desde Antigua al aeropuerto cuesta aprox. Q220–Q260 en total (~US$28–$33) y sale a la hora exacta que necesites."
+                    ]
+                },
                 tips: [
-                    "Sal con al menos 3.5 a 4 horas de anticipación respecto a la hora de tu vuelo internacional.",
-                    "Ten a mano pasaporte, pase de abordar y formularios digitales de salida si aplican."
+                    "Llega al Aeropuerto La Aurora con al menos 3 horas de anticipación para vuelos internacionales.",
+                    "Verifica tener diligenciada la declaración electrónica de viajero de Guatemala si tu aerolínea la solicita."
                 ],
                 mapQuery: "Aeropuerto Internacional La Aurora, Guatemala"
             }
         ];
 
         const defaultPackingItems = [
-            { id: "p1", text: "Pasaporte vigente y copias digitales en el teléfono", checked: false },
-            { id: "p2", text: "Efectivo en Quetzales (GTQ) para lanchas y entradas", checked: false },
-            { id: "p3", text: "Chaqueta térmica, gorro y guantes (Volcán Acatenango)", checked: false },
-            { id: "p4", text: "Botas de trekking con buen agarre + calzado cómodo para empedrado", checked: false },
-            { id: "p5", text: "Zapatos acuáticos / sandalias de agua (Semuc Champey y Atitlán)", checked: false },
+            { id: "p1", text: "Pasaporte vigente + copias digitales y reserva de vuelos", checked: false },
+            { id: "p2", text: "Efectivo en Quetzales (GTQ) para lanchas Atitlán, pick-ups 4x4 y entradas", checked: false },
+            { id: "p3", text: "Chaqueta térmica, gorro, buff y guantes (Volcán Acatenango -0°C)", checked: false },
+            { id: "p4", text: "Botas de trekking con buen agarre + tenis cómodos para calles empedradas", checked: false },
+            { id: "p5", text: "Zapatos acuáticos / sandalias de agua (Semuc Champey y Cuevas K'anba)", checked: false },
             { id: "p6", text: "Traje de baño, toalla de secado rápido y bolsa seca (dry bag)", checked: false },
-            { id: "p7", text: "Linterna frontal o de mano + batería portátil (power bank)", checked: false },
-            { id: "p8", text: "Bloqueador solar, repelente de insectos y botiquín básico", checked: false }
+            { id: "p7", text: "Linterna frontal (indispensable cumbre Acatenango y Nariz del Indio) + power bank", checked: false },
+            { id: "p8", text: "Bloqueador solar, repelente de insectos, electrolitos y botiquín básico", checked: false }
         ];
 
-        // Estado de la aplicación persistido en localStorage
+        // Estado persistido en localStorage
         let appState = {
             completedDays: JSON.parse(localStorage.getItem('gt_completed_days') || '[]'),
             notes: JSON.parse(localStorage.getItem('gt_day_notes') || '{}'),
@@ -674,11 +1458,13 @@
 
                 const phaseDays = itineraryDays.filter(d => {
                     const matchPhase = d.phase === phase.id;
+                    const scheduleText = d.schedule.map(s => `${s.title} ${s.activity} ${s.placeName}`).join(' ').toLowerCase();
                     const matchQuery = !query || 
                         d.title.toLowerCase().includes(query) ||
                         d.location.toLowerCase().includes(query) ||
                         d.description.toLowerCase().includes(query) ||
-                        d.date.toLowerCase().includes(query);
+                        d.date.toLowerCase().includes(query) ||
+                        scheduleText.includes(query);
                     return matchPhase && matchQuery;
                 });
 
@@ -688,7 +1474,6 @@
                 const section = document.createElement('section');
                 section.className = "space-y-4";
 
-                // Cabecera de Fase
                 section.innerHTML = `
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b-2 ${phase.borderCol}">
                         <div class="flex items-center gap-3">
@@ -718,10 +1503,17 @@
                     const card = document.createElement('article');
                     card.className = `card-hover bg-white rounded-2xl border ${isCompleted ? 'border-teal-300 bg-teal-50/20' : 'border-slate-200'} p-5 flex flex-col justify-between shadow-sm relative overflow-hidden`;
 
+                    // Vista previa de horarios clave en la tarjeta
+                    const previewHours = dayObj.schedule.slice(0, 3).map(s => `
+                        <div class="flex items-center justify-between text-[11px] py-1 border-b border-slate-100 last:border-0 gap-2">
+                            <span class="font-bold text-slate-700 shrink-0">${s.time}</span>
+                            <span class="text-slate-500 truncate">${s.title}</span>
+                        </div>
+                    `).join('');
+
                     card.innerHTML = `
                         ${isCompleted ? '<div class="absolute top-0 right-0 bg-teal-500 text-white text-[10px] font-bold px-3 py-0.5 rounded-bl-xl uppercase tracking-wider"><i class="fa-solid fa-check mr-1"></i>Completado</div>' : ''}
                         <div>
-                            <!-- Top badge día y fecha -->
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <div class="flex items-center gap-2">
                                     <span class="w-9 h-9 rounded-xl ${phase.headerBg} text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
@@ -740,28 +1532,29 @@
                                 </button>
                             </div>
 
-                            <!-- Título y descripción -->
-                            <h3 class="font-bold text-lg text-slate-900 leading-snug mb-2 ${isCompleted ? 'line-through decoration-teal-500/50 text-slate-600' : ''}">
+                            <h3 class="font-bold text-lg text-slate-900 leading-snug mb-1.5 ${isCompleted ? 'line-through decoration-teal-500/50 text-slate-600' : ''}">
                                 ${dayObj.title}
                             </h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">
                                 ${dayObj.description}
                             </p>
+
+                            <!-- Mini Cronograma en Tarjeta -->
+                            <div class="bg-slate-50 rounded-xl p-2.5 mb-4 border border-slate-100">
+                                ${previewHours}
+                            </div>
                         </div>
 
-                        <!-- Footer de Tarjeta -->
                         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5">
-                                ${dayObj.icons.map(ic => `
-                                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center text-xs">
-                                        <i class="fa-solid ${ic}"></i>
-                                    </span>
-                                `).join('')}
-                                ${hasNote ? '<span title="Tiene notas personales" class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs"><i class="fa-solid fa-note-sticky"></i></span>' : ''}
+                                <a href="${gMaps(dayObj.mapQuery)}" target="_blank" rel="noopener noreferrer" title="Abrir destino en Google Maps" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-sky-100 text-sky-600 flex items-center justify-center text-xs transition">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </a>
+                                ${hasNote ? '<span title="Tiene notas personales" class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs"><i class="fa-solid fa-note-sticky"></i></span>' : ''}
                             </div>
 
-                            <button onclick="openDayModal(${dayObj.day})" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 hover:text-sky-900 bg-sky-50 hover:bg-sky-100 px-3 py-2 rounded-xl transition cursor-pointer">
-                                <span>Guía del día</span>
+                            <button onclick="openDayModal(${dayObj.day})" class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-teal-700 px-3.5 py-2 rounded-xl transition cursor-pointer shadow-2xs">
+                                <span>Horarios, Maps & Hotel</span>
                                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
                             </button>
                         </div>
@@ -784,19 +1577,17 @@
             updateProgressUI();
         }
 
-        // Actualizar barras de progreso y tarjeta "Siguiente Etapa"
         function updateProgressUI() {
             const total = itineraryDays.length;
             const count = appState.completedDays.length;
             const pct = Math.round((count / total) * 100);
 
             document.getElementById('progress-bar').style.width = `${pct}%`;
-            document.getElementById('progress-text').textContent = `${count} / ${total} días completados (${pct}%)`;
+            document.getElementById('progress-text').textContent = `${count} / ${total} (${pct}%)`;
 
             document.getElementById('progress-bar-mobile').style.width = `${pct}%`;
             document.getElementById('progress-text-mobile').textContent = `${count}/${total} (${pct}%)`;
 
-            // Encontrar el primer día no completado
             const nextDay = itineraryDays.find(d => !appState.completedDays.includes(d.day)) || itineraryDays[itineraryDays.length - 1];
             const nextNum = String(nextDay.day).padStart(2, '0');
 
@@ -818,7 +1609,6 @@
             openDayModal(dayId);
         }
 
-        // Alternar estado completado de un día
         function toggleDayComplete(dayNum, event) {
             if (event) event.stopPropagation();
             const index = appState.completedDays.indexOf(dayNum);
@@ -843,7 +1633,6 @@
             }
         }
 
-        // Filtrar por fase
         function filterPhase(phaseId) {
             appState.activePhase = phaseId;
             document.querySelectorAll('.phase-btn').forEach(btn => {
@@ -857,13 +1646,12 @@
             renderItinerary();
         }
 
-        // Búsqueda
         function handleSearch() {
             appState.searchQuery = document.getElementById('search-input').value;
             renderItinerary();
         }
 
-        // Abrir modal con detalle del día
+        // Abrir Modal Detalle del Día
         function openDayModal(dayNum) {
             const dayObj = itineraryDays.find(d => d.day === dayNum);
             if (!dayObj) return;
@@ -878,18 +1666,71 @@
             document.getElementById('modal-date').textContent = dayObj.date;
             document.getElementById('modal-title').textContent = `Día ${String(dayObj.day).padStart(2, '0')}: ${dayObj.title}`;
             document.getElementById('modal-location').textContent = dayObj.location;
+            document.getElementById('modal-overnight').textContent = `Noche: ${dayObj.overnight}`;
             document.getElementById('modal-desc').textContent = dayObj.description;
 
-            // Cronograma
+            // Renderizar Cronograma por Horas con botones de Google Maps por actividad
             const scheduleEl = document.getElementById('modal-schedule');
             scheduleEl.innerHTML = dayObj.schedule.map(item => `
-                <div class="flex items-start gap-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                    <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-700 whitespace-nowrap shadow-2xs">
-                        ${item.time}
-                    </span>
-                    <p class="text-sm text-slate-700">${item.activity}</p>
+                <div class="relative bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 hover:border-teal-300 transition">
+                    <span class="absolute -left-[23px] top-4 w-3 h-3 rounded-full bg-teal-600 ring-4 ring-white"></span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                                ${item.time}
+                            </span>
+                            <h5 class="font-bold text-slate-900 text-sm">${item.title}</h5>
+                        </div>
+                        <a href="${gMaps(item.mapQuery)}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white hover:bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg transition shadow-2xs">
+                            <i class="fa-solid fa-location-dot text-rose-500"></i>
+                            <span>${item.placeName}</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                        </a>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${item.activity}</p>
                 </div>
             `).join('');
+
+            // Renderizar Logística de Transporte / Agencia
+            const logBox = document.getElementById('modal-logistics-box');
+            if (dayObj.logistics) {
+                logBox.classList.remove('hidden');
+                document.getElementById('modal-logistics-title').textContent = dayObj.logistics.title;
+                document.getElementById('modal-logistics-content').innerHTML = dayObj.logistics.items.map(i => `<p>• ${i}</p>`).join('');
+            } else {
+                logBox.classList.add('hidden');
+            }
+
+            // Renderizar Hoteles sugeridos para ese destino
+            const hotelsSection = document.getElementById('modal-hotels-section');
+            const hotelsGrid = document.getElementById('modal-hotels-grid');
+            if (dayObj.hotelZone && hotelsByZone[dayObj.hotelZone]) {
+                hotelsSection.classList.remove('hidden');
+                const zoneData = hotelsByZone[dayObj.hotelZone];
+                hotelsGrid.innerHTML = zoneData.hotels.map(h => `
+                    <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-3 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <h5 class="font-bold text-slate-900 text-xs sm:text-sm">${h.name}</h5>
+                                <span class="text-[11px] font-extrabold bg-indigo-600 text-white px-2 py-0.5 rounded-md shrink-0">${h.priceGTQ}</span>
+                            </div>
+                            <span class="text-[11px] font-semibold text-indigo-700 block mb-1">${h.priceCOP} · ${h.rating}</span>
+                            <p class="text-[11px] text-slate-600 leading-snug">${h.note}</p>
+                        </div>
+                        <div class="mt-2 pt-2 border-t border-indigo-100 flex items-center justify-between">
+                            <a href="${gMaps(h.mapQuery)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-sky-700 hover:underline">
+                                <i class="fa-solid fa-map-pin mr-1"></i>Ver en Maps
+                            </a>
+                            <a href="https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(h.name + ' Guatemala')}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-indigo-700 hover:underline">
+                                Ver tarifa <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                hotelsSection.classList.add('hidden');
+            }
 
             // Tips
             const tipsEl = document.getElementById('modal-tips');
@@ -910,8 +1751,7 @@
                 }, 1200);
             };
 
-            // Enlace a Google Maps
-            document.getElementById('modal-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dayObj.mapQuery)}`;
+            document.getElementById('modal-maps-link').href = gMaps(dayObj.mapQuery);
 
             updateModalCompleteButton(dayNum);
 
@@ -937,6 +1777,72 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             appState.currentModalDay = null;
+        }
+
+        // Abrir Modal Directorio de Hoteles
+        function openHotelsModal() {
+            const container = document.getElementById('hotels-directory-content');
+            const zonesOrder = ['lanquin', 'antigua', 'atitlan'];
+
+            container.innerHTML = zonesOrder.map(zKey => {
+                const z = hotelsByZone[zKey];
+                return `
+                    <div class="space-y-3">
+                        <div class="border-b border-slate-200 pb-1.5">
+                            <h4 class="font-bold text-slate-900 text-base">${z.zoneTitle}</h4>
+                            <p class="text-xs text-slate-500">${z.subtitle}</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${z.hotels.map(h => `
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2 mb-1">
+                                            <h5 class="font-bold text-slate-900 text-sm">${h.name}</h5>
+                                            <div class="text-right shrink-0">
+                                                <span class="block text-xs font-extrabold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded-md">${h.priceGTQ}</span>
+                                                <span class="block text-[10px] font-semibold text-slate-500 mt-0.5">${h.priceCOP}</span>
+                                            </div>
+                                        </div>
+                                        <span class="inline-block text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded mb-2">${h.rating}</span>
+                                        <p class="text-xs text-slate-600 leading-relaxed">${h.note}</p>
+                                    </div>
+                                    <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between gap-2">
+                                        <a href="${gMaps(h.mapQuery)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-700 hover:underline">
+                                            <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>Ubicación Maps
+                                        </a>
+                                        <a href="https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(h.name + ' Guatemala')}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded-lg transition">
+                                            Buscar en Booking
+                                        </a>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('hotels-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHotelsModal() {
+            const modal = document.getElementById('hotels-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Abrir Modal Directorio de Transportes y Agencias
+        function openTransportModal() {
+            const modal = document.getElementById('transport-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTransportModal() {
+            const modal = document.getElementById('transport-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // Checklist de equipaje
@@ -969,7 +1875,6 @@
             renderPackingList();
         }
 
-        // Reiniciar progreso
         function resetProgress() {
             if (appState.completedDays.length === 0) {
                 showToast("El progreso ya está en 0%");
@@ -981,7 +1886,6 @@
             showToast("Progreso del viaje reiniciado");
         }
 
-        // Toast notificación
         function showToast(message) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = message;
@@ -992,20 +1896,23 @@
             }, 2600);
         }
 
-        // Cerrar modales al hacer clic fuera o presionar Escape
+        // Cerrar modales al hacer clic fuera o Escape
         window.addEventListener('click', (e) => {
             if (e.target === document.getElementById('day-modal')) closeDayModal();
             if (e.target === document.getElementById('checklist-modal')) closeChecklistModal();
+            if (e.target === document.getElementById('hotels-modal')) closeHotelsModal();
+            if (e.target === document.getElementById('transport-modal')) closeTransportModal();
         });
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeDayModal();
                 closeChecklistModal();
+                closeHotelsModal();
+                closeTransportModal();
             }
         });
 
-        // Inicializar aplicación
         document.addEventListener('DOMContentLoaded', () => {
             renderItinerary();
         });
